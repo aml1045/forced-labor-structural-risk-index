@@ -6,6 +6,8 @@
 <title>What this tells policymakers | FLSRI</title>
 <meta name="description" content="What the Forced Labor Structural Risk Index is for, how to read it, and what it does and does not say.">
 <link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/charts.css">
+<link rel="stylesheet" href="../assets/tour.css">
 </head>
 <body>
 <header id="site-header" class="site-header"></header>
@@ -14,7 +16,7 @@
   <section class="hero">
     <div class="wrap">
       <p class="kicker">What this tells policymakers</p>
-      <h1>A map of where risk is concentrated, and why</h1>
+      <h1>Where risk concentrates, and why</h1>
       <p class="lede">Forced labor is hard to count and easy to hide, which is why the conditions that enable it are worth measuring directly. This index does not estimate how many people are exploited in a given country. It measures how strongly the structural environment favors exploitation, so that attention and resources can be directed before the harm is visible rather than after.</p>
     </div>
   </section>
@@ -43,14 +45,29 @@
   <section class="block">
     <div class="wrap">
       <h2>What it does not say</h2>
-      <p>The index correlates with weak governance, and it is meant to. Weak governance is among the most established structural drivers of forced labor, so an index that scored fragile states as low-risk would be measuring something other than what it claims to. That relationship is reported rather than engineered away; and the index has been confirmed not to be merely a restatement of it: about a third of the variation in the score is independent of governance, and a forced-labor-specific signal survives once governance is held constant. The one thing it cannot do is benchmark itself against a clean count of actual cases, because no such governance-independent count exists. That gap is the reason a structural measure is useful in the first place.</p>
+      <p>The index correlates with weak governance, and it is meant to. Weak governance is among the most established structural drivers of forced labor, so an index that scored fragile states as low-risk would be measuring something other than what it claims to. That relationship is reported rather than engineered away; and it is large: rule of law explains about 63 percent of the variation in the score, and governance and income together about 76 percent. Read the score as a profile of structural conditions, not as a measure separate from governance and development. The one thing it cannot do is benchmark itself against a clean count of actual cases, because no such governance-independent count exists. That gap is the reason a structural measure is useful in the first place.</p>
       <p>The index is not a prevalence estimate, not an accusation against any government, and not a substitute for the people who know a place from the ground. It is most useful read alongside that knowledge. Where a country&rsquo;s data are too thin to rank it fairly, the build says so rather than assigning a misleading number. The honest answer to &ldquo;how does this country rank&rdquo; is sometimes that it cannot be ranked yet, and the index says that plainly.</p>
       <details class="why">
         <summary>Why isn&rsquo;t the index checked against a count of actual cases?</summary>
         <div class="why-body">
-          <p>This is the most important thing to understand before using it. The index was tested against an external estimate of how many people are in forced labor, and after netting out governance on both sides, no significant association was found. This is reported plainly; but it is uninformative rather than damning, because the benchmark itself is heavily entangled with governance (its own correlation with rule-of-law runs roughly 0.5 to 0.9). There is no clean, governance-independent count of forced-labor prevalence anywhere to validate against. That absence is the gap a structural measure exists to fill: where conditions are worst, evidence is thinnest, because weak institutions both enable exploitation and fail to record it.</p>
+          <p>This is the most important thing to understand before using it. The index was tested against an external estimate of how many people are in forced labor, and after netting out governance on both sides, the index's scores did not track that estimate. This is reported plainly; but it is uninformative rather than damning, because the benchmark itself is heavily entangled with governance (its own correlation with rule-of-law runs roughly 0.5 to 0.9). There is no clean, governance-independent count of forced-labor prevalence anywhere to validate against. That absence is the gap a structural measure exists to fill: where conditions are worst, evidence is thinnest, because weak institutions both enable exploitation and fail to record it.</p>
         </div>
       </details>
+    </div>
+  </section>
+
+  <section class="block vz" id="momentum">
+    <div class="wrap">
+      <h2>Direction of change</h2>
+      <h3 class="vz-q">Which conditions are getting better or worse?</h3>
+      <p class="vz-take" data-take="momentum"></p>
+      <p class="vz-how">Each bar is all <span data-n-all>195</span> countries, sorted into four groups by the direction of that domain over the last 12 years: improving, stable, worsening, or no data. Domains with no trend data at all are listed under the chart.</p>
+      <div class="vz-stage">
+        <div data-chart="momentum"></div>
+        <div class="vz-cap"><div class="vz-keys"><span><i class="k-sq s-up"></i>Improving</span><span><i class="k-sq s-flat"></i>Stable</span><span><i class="k-sq s-down"></i>Worsening</span><span><i class="k-sq s-none" style="box-shadow:inset 0 0 0 1px var(--line-strong)"></i>No data</span></div><span class="try"><i class="bi bi-hand-index" aria-hidden="true"></i>Hover part of a bar for the counts; click it to list its countries</span></div>
+        <p class="vz-explain"><b>This shows direction, not speed.</b> A country counts as improving or worsening only when its 12-year trend moves at least 0.0025 a year on the 0 to 1 scale (about 0.03 over the window) and the statistics rule out no change; smaller moves count as stable. Trend reads describe the source data, can lag sudden events, and are not part of the score.</p>
+        <p class="vz-explain vz-flag"><b>Provisional.</b> The trend file behind this chart has no generator in the published pipeline yet, so these counts cannot be rebuilt or checked from the repository. Treat them as provisional until the trend workstream is regenerated.</p>
+      </div>
     </div>
   </section>
 
@@ -74,5 +91,7 @@
 
 <footer id="site-footer" class="site-footer"></footer>
 <script src="../assets/site.js"></script>
+<script src="../assets/charts.js"></script>
+<script src="../assets/tour.js"></script>
 </body>
 </html>

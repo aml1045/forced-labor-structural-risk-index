@@ -6,6 +6,7 @@
 <title>Intervention: FLSRI</title>
 <meta name="description" content="Where the forced-labor cycle can be broken: the index locates where structural risk concentrates and which conditions could change it. Candidate intervention points for governments, buyers, and NGOs, presented in plain policy terms.">
 <link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/tour.css">
 </head>
 <body>
 <header id="site-header" class="site-header"></header>
@@ -14,7 +15,7 @@
   <section class="hero">
     <div class="wrap">
       <p class="kicker">Intervention</p>
-      <h1>Where the cycle can be broken</h1>
+      <h1>Where to break the cycle</h1>
       <p class="lede">The index was always two products. The first is a <strong>risk score</strong>: how strongly the conditions that enable forced labor hold together in a country. The second is this: a map of <strong>where those conditions are most open to being changed</strong>. Forced labor is not a single event but a chain of structural conditions, and a chain can be broken at more than one link. This page reads the model for those links, the candidate places a government, a buyer, or an NGO could act.</p>
     </div>
   </section>
@@ -24,12 +25,12 @@
     <div class="wrap iv-diagram">
       <svg class="ivd ivd-d" viewBox="0 0 960 384" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The published score is the square root of Recruitment times Exploitation. Recruitment holds 8 equal-weight domains, Exploitation 3, so each Exploitation domain carries about 2.7 times the marginal weight. Drivers reduce what generates risk in both phases; the governance modulator blunts or amplifies it; disruptors starve the Monetization lens, which has 2 domains and never enters the published score.">
         <defs>
-          <marker id="ivd-ag" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#46663c"/></marker>
+          <marker id="ivd-ag" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6b6458"/></marker>
         </defs>
         <!-- the radical: the score is literally the square root of these two boxes -->
         <path d="M22,128 L31,121 L44,160 L58,52 H626" fill="none" stroke="#1a1814" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
         <!-- Recruitment operand -->
-        <rect x="70" y="64" width="252" height="124" rx="4" fill="#fbe3da" stroke="#a8320a" stroke-width="1.2"/>
+        <rect x="70" y="64" width="252" height="124" rx="4" fill="#faf6f1" stroke="#a8320a" stroke-width="1.2"/>
         <text x="196" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#1a1814">Recruitment</text>
         <text x="196" y="109" text-anchor="middle" font-size="10.5" fill="#43403a">who, structurally, can be pulled in</text>
         <g fill="#a8320a" fill-opacity="0.16" stroke="#a8320a" stroke-opacity="0.5" stroke-width="0.8">
@@ -39,7 +40,7 @@
         <!-- times -->
         <text x="347" y="135" text-anchor="middle" font-size="24" font-weight="700" fill="#5c564b">&#215;</text>
         <!-- Exploitation operand -->
-        <rect x="372" y="64" width="252" height="124" rx="4" fill="#fbe3da" stroke="#a8320a" stroke-width="1.2"/>
+        <rect x="372" y="64" width="252" height="124" rx="4" fill="#faf6f1" stroke="#a8320a" stroke-width="1.2"/>
         <text x="498" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#1a1814">Exploitation</text>
         <text x="498" y="109" text-anchor="middle" font-size="10.5" fill="#43403a">whether it can run unchecked</text>
         <g fill="#a8320a" fill-opacity="0.16" stroke="#a8320a" stroke-opacity="0.5" stroke-width="0.8">
@@ -54,30 +55,30 @@
         <!-- lever family: drivers (bracket under both operands) -->
         <g class="fam">
           <path d="M84,202 V210 H596 V202" fill="none" stroke="#a8320a" stroke-width="1.2"/>
-          <text x="340" y="228" text-anchor="middle" font-size="10.5" fill="#a8320a"><tspan font-weight="700">Drivers</tspan> &#8212; reduce what generates the risk (they act in both phases)</text>
+          <text x="340" y="228" text-anchor="middle" font-size="10.5" fill="#a8320a"><tspan font-weight="700">Drivers</tspan>: reduce what generates the risk (they act in both phases)</text>
         </g>
         <!-- lever family: governance modulator (dial on the Exploitation operand) -->
         <g class="fam">
-          <circle cx="598" cy="64" r="7" fill="#fcfcfd" stroke="#2166ac" stroke-width="1.6"/>
-          <line x1="598" y1="64" x2="602.5" y2="58.5" stroke="#2166ac" stroke-width="1.4"/>
-          <line x1="700" y1="44" x2="606" y2="58" stroke="#2166ac" stroke-width="1"/>
-          <text x="700" y="24" font-size="10.5" font-weight="700" fill="#2166ac">Governance modulator</text>
-          <text x="700" y="38" font-size="10" fill="#2166ac">blunts or amplifies the risk that is already there</text>
+          <circle cx="598" cy="64" r="7" fill="#fcfcfd" stroke="#8a6416" stroke-width="1.6"/>
+          <line x1="598" y1="64" x2="602.5" y2="58.5" stroke="#8a6416" stroke-width="1.4"/>
+          <line x1="700" y1="44" x2="606" y2="58" stroke="#8a6416" stroke-width="1"/>
+          <text x="700" y="24" font-size="10.5" font-weight="700" fill="#8a6416">Governance modulator</text>
+          <text x="700" y="38" font-size="10" fill="#8a6416">blunts or amplifies the risk that is already there</text>
         </g>
         <!-- proceeds flow into the Monetization lens -->
-        <line class="flow" x1="610" y1="188" x2="610" y2="246" stroke="#46663c" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ivd-ag)"/>
-        <text x="620" y="222" font-size="10" font-style="italic" fill="#46663c">proceeds</text>
+        <line class="flow" x1="610" y1="188" x2="610" y2="246" stroke="#6b6458" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ivd-ag)"/>
+        <text x="620" y="222" font-size="10" font-style="italic" fill="#6b6458">proceeds</text>
         <!-- lever family: disruptors -->
         <g class="fam">
-          <text x="352" y="300" text-anchor="end" font-size="10.5" fill="#46663c"><tspan font-weight="700">Disruptors</tspan> &#8212; starve the proceeds;</text>
-          <text x="352" y="314" text-anchor="end" font-size="10" fill="#46663c">break the cycle without first removing the vulnerability</text>
-          <line x1="358" y1="306" x2="368" y2="306" stroke="#46663c" stroke-width="1.5" marker-end="url(#ivd-ag)"/>
+          <text x="352" y="300" text-anchor="end" font-size="10.5" fill="#6b6458"><tspan font-weight="700">Disruptors</tspan>: cut off the proceeds;</text>
+          <text x="352" y="314" text-anchor="end" font-size="10" fill="#6b6458">break the cycle without first removing the vulnerability</text>
+          <line x1="358" y1="306" x2="368" y2="306" stroke="#6b6458" stroke-width="1.5" marker-end="url(#ivd-ag)"/>
         </g>
         <!-- Monetization lens: outside the equation, outside the score -->
-        <rect x="372" y="252" width="252" height="110" rx="4" fill="#e7f0e2" stroke="#46663c" stroke-width="1.2" stroke-dasharray="6 4"/>
+        <rect x="372" y="252" width="252" height="110" rx="4" fill="#f4f2ee" stroke="#6b6458" stroke-width="1.2" stroke-dasharray="6 4"/>
         <text x="498" y="280" text-anchor="middle" font-size="14" font-weight="700" fill="#1a1814">Monetization</text>
         <text x="498" y="297" text-anchor="middle" font-size="10.5" fill="#43403a">whether the proceeds can be moved, hidden, kept</text>
-        <g fill="#46663c" fill-opacity="0.15" stroke="#46663c" stroke-opacity="0.5" stroke-width="0.8">
+        <g fill="#6b6458" fill-opacity="0.15" stroke="#6b6458" stroke-opacity="0.5" stroke-width="0.8">
           <rect x="386" y="310" width="109" height="22" rx="2"/><rect x="501" y="310" width="109" height="22" rx="2"/>
         </g>
         <text x="498" y="352" text-anchor="middle" font-size="9.5" fill="#5c564b">2 domains &#183; tracked as a separate lens</text>
@@ -90,11 +91,11 @@
       </svg>
       <svg class="ivd ivd-m" viewBox="0 0 380 668" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The published score is the square root of Recruitment times Exploitation. Recruitment holds 8 equal-weight domains, Exploitation 3, so each Exploitation domain carries about 2.7 times the marginal weight. Drivers act in both phases; the governance modulator blunts or amplifies Exploitation; disruptors starve the Monetization lens, which never enters the published score.">
         <defs>
-          <marker id="ivd-am" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#46663c"/></marker>
+          <marker id="ivd-am" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6b6458"/></marker>
           <marker id="ivd-ai" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1a1814"/></marker>
         </defs>
         <!-- Recruitment -->
-        <rect x="20" y="16" width="340" height="110" rx="4" fill="#fbe3da" stroke="#a8320a" stroke-width="1.2"/>
+        <rect x="20" y="16" width="340" height="110" rx="4" fill="#faf6f1" stroke="#a8320a" stroke-width="1.2"/>
         <rect x="296" y="26" width="50" height="15" rx="7.5" fill="#fff" fill-opacity="0.55" stroke="#a8320a" stroke-opacity="0.35" stroke-width="0.8"/>
         <text x="321" y="37" text-anchor="middle" font-size="8" font-weight="700" letter-spacing="0.5" fill="#a8320a">DRIVERS</text>
         <text x="34" y="40" font-size="14" font-weight="700" fill="#1a1814">Recruitment</text>
@@ -106,11 +107,11 @@
         <!-- times -->
         <text x="190" y="150" text-anchor="middle" font-size="20" font-weight="700" fill="#5c564b">&#215;</text>
         <!-- Exploitation -->
-        <rect x="20" y="160" width="340" height="110" rx="4" fill="#fbe3da" stroke="#a8320a" stroke-width="1.2"/>
+        <rect x="20" y="160" width="340" height="110" rx="4" fill="#faf6f1" stroke="#a8320a" stroke-width="1.2"/>
         <rect x="232" y="170" width="50" height="15" rx="7.5" fill="#fff" fill-opacity="0.55" stroke="#a8320a" stroke-opacity="0.35" stroke-width="0.8"/>
         <text x="257" y="181" text-anchor="middle" font-size="8" font-weight="700" letter-spacing="0.5" fill="#a8320a">DRIVERS</text>
-        <rect x="286" y="170" width="60" height="15" rx="7.5" fill="#fff" fill-opacity="0.55" stroke="#2166ac" stroke-opacity="0.4" stroke-width="0.8"/>
-        <text x="316" y="181" text-anchor="middle" font-size="8" font-weight="700" letter-spacing="0.5" fill="#2166ac">MODULATOR</text>
+        <rect x="286" y="170" width="60" height="15" rx="7.5" fill="#fff" fill-opacity="0.55" stroke="#8a6416" stroke-opacity="0.4" stroke-width="0.8"/>
+        <text x="316" y="181" text-anchor="middle" font-size="8" font-weight="700" letter-spacing="0.5" fill="#8a6416">MODULATOR</text>
         <text x="34" y="184" font-size="14" font-weight="700" fill="#1a1814">Exploitation</text>
         <text x="34" y="201" font-size="10.5" fill="#43403a">whether it can run unchecked</text>
         <g fill="#a8320a" fill-opacity="0.16" stroke="#a8320a" stroke-opacity="0.5" stroke-width="0.8">
@@ -123,15 +124,15 @@
         <text x="190" y="337" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fcfcfd">The published score</text>
         <text x="190" y="354" text-anchor="middle" font-size="9.5" fill="#d6d8dd">&#8730;( R &#215; E ) &#183; 0&#8211;1 &#183; 184 of 195 scored</text>
         <!-- proceeds drop past the score into the lens -->
-        <line class="flow" x1="352" y1="270" x2="352" y2="498" stroke="#46663c" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ivd-am)"/>
-        <text transform="rotate(90 362 380)" x="362" y="380" text-anchor="middle" font-size="10" font-style="italic" fill="#46663c">proceeds</text>
+        <line class="flow" x1="352" y1="270" x2="352" y2="498" stroke="#6b6458" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ivd-am)"/>
+        <text transform="rotate(90 362 380)" x="362" y="380" text-anchor="middle" font-size="10" font-style="italic" fill="#6b6458">proceeds</text>
         <!-- Monetization lens -->
-        <rect x="20" y="504" width="340" height="110" rx="4" fill="#e7f0e2" stroke="#46663c" stroke-width="1.2" stroke-dasharray="6 4"/>
-        <rect x="281" y="514" width="65" height="15" rx="7.5" fill="#fff" fill-opacity="0.55" stroke="#46663c" stroke-opacity="0.4" stroke-width="0.8"/>
-        <text x="313.5" y="525" text-anchor="middle" font-size="8" font-weight="700" letter-spacing="0.5" fill="#46663c">DISRUPTORS</text>
+        <rect x="20" y="504" width="340" height="110" rx="4" fill="#f4f2ee" stroke="#6b6458" stroke-width="1.2" stroke-dasharray="6 4"/>
+        <rect x="281" y="514" width="65" height="15" rx="7.5" fill="#fff" fill-opacity="0.55" stroke="#6b6458" stroke-opacity="0.4" stroke-width="0.8"/>
+        <text x="313.5" y="525" text-anchor="middle" font-size="8" font-weight="700" letter-spacing="0.5" fill="#6b6458">DISRUPTORS</text>
         <text x="34" y="528" font-size="14" font-weight="700" fill="#1a1814">Monetization</text>
         <text x="34" y="545" font-size="10.5" fill="#43403a">can the proceeds be moved, hidden, kept</text>
-        <g fill="#46663c" fill-opacity="0.15" stroke="#46663c" stroke-opacity="0.5" stroke-width="0.8">
+        <g fill="#6b6458" fill-opacity="0.15" stroke="#6b6458" stroke-opacity="0.5" stroke-width="0.8">
           <rect x="34" y="556" width="153.5" height="20" rx="2"/><rect x="192.5" y="556" width="153.5" height="20" rx="2"/>
         </g>
         <text x="34" y="594" font-size="9.5" fill="#5c564b">2 domains &#183; tracked as a separate lens</text>
@@ -156,8 +157,8 @@
   <!-- DRIVERS vs DISRUPTORS -->
   <section class="block">
     <div class="wrap">
-      <h2>Two kinds of place in the model</h2>
-      <p>The index distinguishes two roles a structural condition can play. <strong>Drivers</strong> generate risk: they set how much latent forced-labor risk a country carries. <strong>Disruptors</strong> are the points where that risk could be made detectable or unprofitable; they do not create the risk, but acting on them can collapse the conditions that let it persist. Every lever below is one or the other, and the model is explicit about which.</p>
+      <h2>Drivers, disruptors and modulators</h2>
+      <p>The index distinguishes two roles a structural condition can play, plus conditions that modulate them. <strong>Drivers</strong> generate risk: they set how much latent forced-labor risk a country carries. <strong>Disruptors</strong> are the points where that risk could be made detectable or unprofitable; they do not create the risk, but acting on them can collapse the conditions that let it persist. Every lever below is one or the other, and the model is explicit about which.</p>
       <div class="frame">
         <div class="step step-drv"><div class="stage">Drivers</div><h3>Where risk is generated</h3><p>The vulnerability that exposes people to recruitment, and the conditions that let exploitation run unchecked. Lowering a driver lowers the latent level of risk itself.</p></div>
         <div class="step step-dis"><div class="stage">Disruptors</div><h3>Where the cycle can be broken</h3><p>The points (especially financial) that make exploitation detectable or unprofitable. Acting here does not remove vulnerability, but it can make a coercive operation unable to pay for itself.</p></div>
@@ -176,7 +177,7 @@
   <!-- PER-COUNTRY READ -->
   <section class="block">
     <div class="wrap">
-      <h2>Where does it concentrate in one country?</h2>
+      <h2>Which component drives a country's score</h2>
       <p>Pick a country to see which side of the structure carries its score, and therefore which family of levers below is the most structurally relevant place to look first. This is read directly from the country&rsquo;s real R and E components.</p>
       <select id="iv-country" class="country-pick"></select>
       <div id="iv-readout"></div>
@@ -187,7 +188,7 @@
   <section class="block">
     <div class="wrap" id="lev-wrap" style="display:none">
       <h2>What would move the score</h2>
-      <p>For the selected country, each scored domain is improved by a proportional step and the composite is recomputed through the real formula (&radic;<span style="text-decoration:overline">&nbsp;R &times; E&nbsp;</span>, equal-weight domains within each phase). The bars rank where the score is most sensitive &mdash; in practice, a country's highest-scoring domains in the phase with fewer scored domains. <strong>This is leverage on the score, not a policy forecast</strong> &mdash; the model says where the number is most responsive, not which intervention works.</p>
+      <p>For the selected country, each scored domain is improved by a proportional step and the composite is recomputed through the real formula (&radic;<span style="text-decoration:overline">&nbsp;R &times; E&nbsp;</span>, equal-weight domains within each phase). The bars rank where the score is most sensitive. In practice, these are a country's highest-scoring domains in the phase with fewer scored domains. <strong>This is leverage on the score, not a policy forecast</strong>. The model shows where the number is most responsive, not which intervention works.</p>
       <p><label for="lev-step" style="font-weight:600">Improvement step:&nbsp;</label>
         <select id="lev-step" style="font-size:1rem;padding:0.2em 0.4em">
           <option value="0.05">&minus;5%</option>
@@ -198,7 +199,7 @@
         <thead><tr><th style="width:4.5rem">#</th><th>Domain</th><th style="width:38%">Score drop (sensitivity)</th><th style="width:9rem;text-align:right">New composite</th><th style="width:8rem;text-align:right">Rank</th></tr></thead>
         <tbody></tbody>
       </table></div>
-      <p class="muted" style="margin-top:8px"><small>A structural fact worth knowing: Exploitation has 3 domains against Recruitment's 8, so each Exploitation domain carries roughly 2.7&times; the marginal weight of a Recruitment domain at equal phase scores &mdash; the model's own arithmetic favors guardian-side change. Domains that are not scored for this country cannot carry leverage and are listed last. Test any of these moves live in the <a href="simulate.html" id="lev-sim-link">simulation</a>.</small></p>
+      <p class="muted" style="margin-top:8px"><small>Exploitation has 3 domains against Recruitment's 8, so each Exploitation domain carries roughly 2.7&times; the marginal weight of a Recruitment domain at equal phase scores, so the model's arithmetic favors guardian-side change. Domains that are not scored for this country cannot carry leverage and are listed last. Test any of these moves live in the <a href="simulate.html" id="lev-sim-link">simulation</a>.</small></p>
     </div>
   </section>
 
@@ -209,9 +210,9 @@
       <p>The conditions below are the model&rsquo;s domains, re-read as places where the structure could change. Each carries its role in the model (a <span class="role role-driver" style="padding:1px 7px">Driver</span> generates risk, a <span class="role role-mod" style="padding:1px 7px">Modulator</span> turns it up or down, a <span class="role role-def" style="padding:1px 7px">Disruptor</span> is a point where the cycle could be broken) and a plain note on who could act there.</p>
       <p class="muted" id="lev-cards-note" style="display:none"><small></small></p>
       <div class="actor-key">
-        <span><span class="actor-dot" style="background:#8c2d19"></span> Government / regulator</span>
-        <span><span class="actor-dot" style="background:#2f5575"></span> Buyer / business</span>
-        <span><span class="actor-dot" style="background:#3d6b2e"></span> NGO / multilateral</span>
+        <span><span class="actor-dot" style="background:#4a453d"></span> Government / regulator</span>
+        <span><span class="actor-dot" style="background:#8b857a"></span> Buyer / business</span>
+        <span><span class="actor-dot" style="background:#fcfcfd;box-shadow:inset 0 0 0 1.5px #8b857a"></span> NGO / multilateral</span>
       </div>
 
       <!-- RECRUITMENT -->
@@ -290,7 +291,7 @@
           <div class="lever" data-domains="foreclosed-exit-structural">
             <span class="role role-driver">Driver</span>
             <h4>Foreclosed exit</h4>
-            <p>Monopsony &mdash; one employer or industry dominating local work, leaving workers nowhere else to sell their labor &mdash; and high exit costs make leaving impossible. Portable benefits, the right to change employer, and grievance mechanisms are the levers. <span class="muted">Flagged: this condition is under-sourced in the index and carried as a low-confidence stand-in.</span></p>
+            <p>Monopsony (one employer or industry dominating local work, leaving workers nowhere else to sell their labor) and high exit costs make leaving impossible. Portable benefits, the right to change employer, and grievance mechanisms are the levers. <span class="muted">Flagged: this condition is under-sourced in the index and carried as a low-confidence stand-in.</span></p>
             <p class="actor"><b>Who:</b> government (labor law), buyer (grievance access).</p>
           </div>
           <div class="lever" data-domains="state-production-of-unfreedom">
@@ -305,7 +306,7 @@
       <!-- MONETIZATION / DISRUPTORS -->
       <div class="phase-block" id="iv-monetization">
         <div class="phase-head">
-          <div class="phase-top"><span class="axis">Disruptor lens &middot; Monetization</span><span class="phase-w phase-w-lens">2 domains &middot; separate lens &mdash; not in the score</span></div>
+          <div class="phase-top"><span class="axis">Disruptor lens &middot; Monetization</span><span class="phase-w phase-w-lens">2 domains &middot; separate lens &middot; not in the score</span></div>
           <h3>Make it detectable and unprofitable</h3>
           <p>Forced labor is a money-driven crime: it persists as a durable enterprise only if the proceeds can be retained. These are the classic disruption points: where the cycle can be broken without first removing the underlying vulnerability.</p>
         </div>
@@ -339,12 +340,12 @@
   <!-- WHERE INSIDE A COUNTRY -->
   <section class="block">
     <div class="wrap">
-      <h2>And where inside a country</h2>
+      <h2>Where risk concentrates within a country</h2>
       <p>National levers still land somewhere specific. Because risk concentrates in particular regions a national average conceals, the most actionable reading is often subnational: the <a href="explore.html">explore page</a> surfaces the corridors (Thailand&rsquo;s northeastern Isan belt, the Philippine Cordillera) where the conditions are densest. A lever aimed at the country as a whole can be aimed first at the regions the data flag.</p>
       <details class="why">
         <summary>Why the index points to regions, not just countries</summary>
         <div class="why-body">
-          <p>A country score averages a whole population into one number, and that average erases the places where risk actually concentrates. For programming and enforcement, the regional surface is frequently the more useful view: it tells you where inside a country to look first. The reading is careful, though: the subnational layer exists for 97 countries with comparable household data, and within-country detail is real but modest for these labor signals. It isolates specific corridors rather than rewriting the national picture.</p>
+          <p>A country score averages a whole population into one number, and that average erases the places where risk actually concentrates. For programming and enforcement, the regional surface is frequently the more useful view: it tells you where inside a country to look first. The reading is careful, though: the subnational layer draws on comparable household data for 97 countries and carries a score for about 79 of them, and within-country detail is real but modest for these labor signals. It isolates specific corridors rather than rewriting the national picture.</p>
         </div>
       </details>
     </div>
@@ -362,6 +363,7 @@
 
 <footer id="site-footer" class="site-footer"></footer>
 <script src="../assets/site.js"></script>
+<script src="../assets/tour.js"></script>
 <script>
   FLSRI.buildInterventionReadout("iv-country", "iv-readout");
 
@@ -415,14 +417,14 @@
           const w = Math.round(100 * r.delta / maxD);
           const phTag = r.ph === "exploitation" ? "E" : "R";
           html += `<tr${i < 3 ? ' class="lev-top"' : ""}><td class="num">${num[r.d.slug] || phTag}</td>
-            <td>${r.d.label} <span class="lev-ph lev-ph-${phTag}" title="${phTag === "E" ? "Exploitation" : "Recruitment"} phase">${phTag}</span> <a href="simulate.html#${iso}.${r.d.slug}.${Math.round(step * 100)}" style="font-size:0.74rem;white-space:nowrap" title="Opens the simulation with this domain lowered ${Math.round(step * 100)}% — score arithmetic on the real data, not a policy prediction">simulate &rarr;</a></td>
+            <td>${r.d.label} <span class="lev-ph lev-ph-${phTag}" title="${phTag === "E" ? "Exploitation" : "Recruitment"} phase">${phTag}</span> <a href="simulate.html#${iso}.${r.d.slug}.${Math.round(step * 100)}" style="font-size:0.74rem;white-space:nowrap" title="Opens the simulation with this domain lowered ${Math.round(step * 100)}%. Score arithmetic on the real data, not a policy prediction">simulate &rarr;</a></td>
             <td><div class="lev-bar"><div class="lev-track"><div class="lev-fill" style="width:${w}%"></div></div><span class="num lev-delta">&minus;${r.delta.toFixed(4)}</span></div></td>
             <td class="num" style="text-align:right">${r.comp.toFixed(3)}</td>
             <td class="num" style="text-align:right">${rec.rank} &rarr; ${rankOf(r.comp)}</td></tr>`;
         });
         unscored.forEach(([slug, o]) => {
           html += `<tr style="opacity:0.55"><td class="num">${num[slug] || ""}</td>
-            <td>${o.label || slug}</td><td colspan="3"><small>not scored for this country &mdash; no leverage computable (coverage, not safety)</small></td></tr>`;
+            <td>${o.label || slug}</td><td colspan="3"><small>not scored for this country, so no leverage can be computed (coverage, not safety)</small></td></tr>`;
         });
         tbody.innerHTML = html;
         if (simLink) simLink.href = "simulate.html#" + iso;
@@ -432,7 +434,7 @@
         wrap.style.display = "";
         // ---- live bars + leverage-rank pills on the lever cards below ----
         const levRank = {}; rows.forEach((r, i) => levRank[r.d.slug] = i + 1);
-        const ramp = v => v >= 0.66 ? "#a8320a" : v >= 0.33 ? "#c98a00" : "#3a7d44";
+        const ramp = v => v >= 0.66 ? "#a8320a" : v >= 0.33 ? "#b07d1e" : "#8b857a";
         document.querySelectorAll(".lever[data-domains]").forEach(card => {
           let viz = card.querySelector(".lever-viz");
           if (!viz) {
@@ -446,7 +448,7 @@
             const lbl = (o.label || slug);
             if (!o.scored || o.score == null)
               return `<div class="lv-row"><span class="lv-lbl">${lbl}</span><span class="lv-track"></span><span class="lv-na">not scored</span></div>`;
-            const pill = levRank[slug] ? `<span class="lv-pill${levRank[slug] <= 3 ? " lv-pill-top" : ""}" title="leverage rank for this country (table above)">#${levRank[slug]} leverage</span>` : `<span class="lv-pill">lens &mdash; not in score</span>`;
+            const pill = levRank[slug] ? `<span class="lv-pill${levRank[slug] <= 3 ? " lv-pill-top" : ""}" title="leverage rank for this country (table above)">#${levRank[slug]} leverage</span>` : `<span class="lv-pill">lens &middot; not in score</span>`;
             return `<div class="lv-row"><span class="lv-lbl">${lbl}</span><span class="lv-track"><span class="lv-fill" style="width:${Math.round(o.score*100)}%;background:${ramp(o.score)}"></span></span><span class="lv-val">${o.score.toFixed(2)}</span>${pill}</div>`;
           }).join("");
         });

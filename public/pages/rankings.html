@@ -4,55 +4,91 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rankings: FLSRI</title>
-<meta name="description" content="The full ranking of structural forced-labor risk across 184 scored countries, searchable and sortable, with the 11 countries left unscored shown honestly.">
+<meta name="description" content="Structural risk of forced labor across 184 scored countries, by tier and score, with the 11 unscored countries shown as no data.">
 <link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/charts.css">
+<link rel="stylesheet" href="../assets/tour.css">
 </head>
 <body>
 <header id="site-header" class="site-header"></header>
 
 <main>
   <section class="hero">
-    <div class="wrap">
+    <div class="wrap-wide">
       <p class="kicker">Rankings</p>
-      <h1>Every scored country, in order</h1>
+      <h1>How 184 countries rank on structural risk</h1>
       <p class="lede">The full ranking of structural forced-labor risk. A higher score means more of the conditions that enable forced labor are present together, not that more people are exploited, which the index does not attempt to count. Search for a country, or sort by any column. The eleven countries the data cannot yet rank fairly are listed at the end, unscored rather than zero-filled.</p>
+    </div>
+  </section>
+  <section class="block vz" id="rank-certainty">
+    <div class="wrap-wide">
+      <h2>Rank certainty</h2>
+      <h3 class="vz-q">How certain is each rank?</h3>
+      <p class="vz-take" data-take="bands"></p>
+      <p class="vz-how">The index was re-run <span data-unc-iter>10,000</span> times with slightly different inputs. The right column is the steady reading: the country&rsquo;s risk tier and how often it stayed in that tier. The bar shows the ranks it landed on in the middle 90% of runs, and the dot is its published rank. A long bar means the country and its neighbors are close to tied.</p>
+      <div class="vz-stage">
+        <div class="vz-ctl"><div class="sim-seg" data-seg="bands-jump" role="group" aria-label="Show"><button type="button" data-v="top" aria-pressed="true">Top 20</button><button type="button" data-v="mid" aria-pressed="false">Middle 20</button><button type="button" data-v="end" aria-pressed="false">Bottom 20</button></div><span class="grow"></span><span class="lab">Find a country</span><div class="cb" data-cb="bands"></div></div>
+        <div data-chart="bands"></div>
+        <div class="vz-cap"><div class="vz-keys"><span><i class="k-sq" style="background:var(--r6)"></i>Higher-risk tier</span><span><i class="k-sq" style="background:var(--r4)"></i>Middle tier</span><span><i class="k-sq" style="background:var(--r2)"></i>Lower tier</span><span><i class="k-dot" style="width:8px;height:8px;background:var(--ink)"></i>Published rank</span></div><span class="try"><i class="bi bi-hand-index" aria-hidden="true"></i>Hover a row for its rank range</span></div>
+        <p class="vz-explain"><b>Bar width depends on an assumption.</b> How wide the bars are follows from how much noise the re-runs add to the inputs. An audit of the simulation found the typical bar is about <span data-unc-median>45</span> places wide at the noise level used, about 25 at half that noise and about 80 at double. Tiers hold up across these settings far better than exact ranks do.</p>
+      </div>
     </div>
   </section>
 
   <section class="block">
     <div class="wrap-wide">
-      <div class="stat-strip">
-        <div class="stat"><b data-meta="n_scored">184</b><span>countries scored</span></div>
-        <div class="stat"><b data-meta="n_universe">195</b><span>countries in scope</span></div>
-        <div class="stat"><b data-meta="composite_max">0.66</b><span>highest score (of a theoretical 1.0)</span></div>
-        <div class="stat"><b data-meta="composite_min">0.11</b><span>lowest score</span></div>
-      </div>
-
       <div class="rank-controls">
-        <input type="search" id="rank-search" class="rank-search" placeholder="Search country or ISO3 code…" aria-label="Search countries">
+        <input type="search" id="rank-search" class="rank-search" placeholder="Search country or ISO3 code" aria-label="Search countries">
         <span class="rank-count" id="rank-count"></span>
+        <button type="button" class="rv-switch" id="rank-details" role="switch" aria-checked="false" aria-controls="rank-table"><span class="rv-knob" aria-hidden="true"></span>Show details</button>
       </div>
-      <p class="muted"><small>Every rank carries its <strong>90% plausible band</strong> from 10,000 perturbed re-scorings (shown under the rank and as the bar at right); mid-table bands are tens of ranks wide, so read <strong>tiers</strong> (Higher / Middle / Lower &mdash; cut points frozen at the validation registration run, not re-tuned per build), not exact positions. A <em>low confidence</em> chip marks countries whose composite rests on 9 or fewer of the 11 domains. Component columns: <strong>R</strong> = vulnerability to recruitment, <strong>E</strong> = conditions for unchecked exploitation.</small></p>
-
-      <div class="note"><p style="margin:0"><strong>Read a low score for a known destination country with care.</strong> The index measures <em>origin-side</em> structural conditions; it does not yet capture destination-side sponsorship systems (such as <em>kafala</em> tied legal status), so several wealthy migrant-destination states (including the Gulf) score lower than their well-documented forced-labor risk. A low rank there means the index does not yet read that pathway, not that the risk is absent. See <a href="limitations.html">Limitations</a>.</p></div>
-
       <div class="table-scroll">
-        <table class="rank">
+        <table class="rank rank-v" id="rank-table">
           <thead>
             <tr>
-              <th>Tier</th>
+              <th data-sort="rank" data-active="asc" class="rv-rank">Rank</th>
               <th data-sort="name">Country</th>
-              <th data-sort="rank" data-active="asc" style="text-align:right">Rank <span style="font-weight:400">(90% band)</span></th>
-              <th data-sort="composite" style="text-align:right">Score</th>
-              <th data-sort="R" style="text-align:right">R</th>
-              <th data-sort="E" style="text-align:right">E</th>
-              <th>Plausible rank band</th>
+              <th>Risk tier</th>
+              <th data-sort="composite">Score (0 to 1)</th>
+              <th class="rv-det">Recruitment / Exploitation</th>
+              <th class="rv-det">R / E scores</th>
+              <th class="rv-det">Rank range</th>
+              <th class="rv-det" data-sort="tier_stability">Tier stability</th>
+              <th class="rv-det">Domains</th>
             </tr>
           </thead>
           <tbody id="rank-body"></tbody>
         </table>
       </div>
-      <p class="muted"><small>Scores and rank bands read directly from the published build output (<code>data/scores.json</code>); the band model is documented in the <a href="methodology.html">methodology</a>. Click any country name to open its profile.</small></p>
+      <p class="rv-foot">Score bars run from 0 to 0.7; faint lines mark the tier cut points at 0.28 and 0.40. A dashed tier outline marks a country that changed tier in more than 30% of 10,000 perturbed re-scorings. A dash means no data, not zero. <em>Show details</em> adds Recruitment (upper bar) and Exploitation (lower bar), the 90% plausible rank range, tier stability and the number of domains scored. Select a country to open its profile; the band model is documented in the <a href="methodology.html">methodology</a>.</p>
+      <div class="note"><p style="margin:0"><strong>Read a low score for a known destination country with care.</strong> The index measures <em>origin-side</em> structural conditions; it does not yet capture destination-side sponsorship systems (such as <em>kafala</em> tied legal status), so several wealthy migrant-destination states (including the Gulf) score lower than their well-documented forced-labor risk. A low rank there means the index does not yet read that pathway, not that the risk is absent. See <a href="limitations.html">Limitations</a>.</p></div>
+    </div>
+  </section>
+  <section class="block vz" id="world-regions">
+    <div class="wrap-wide">
+      <h2>World regions</h2>
+      <h3 class="vz-q">How does risk differ across world regions?</h3>
+      <p class="vz-take" data-take="regions"></p>
+      <p class="vz-how">Each row is a world region and each dot is a country in it, placed by its overall score on one shared scale. The shaded bands are the three risk tiers. The dark tick is the region&rsquo;s typical country. Regions follow the World Bank&rsquo;s geographic grouping (<a href="methodology.html#regions">source and notes</a>) and play no part in the score.</p>
+      <div class="vz-stage">
+        <div data-chart="regions"></div>
+        <div class="vz-cap"><div class="vz-keys"><span><i class="k-dot" style="background:var(--r6)"></i>Higher-risk tier</span><span><i class="k-dot" style="background:var(--r4)"></i>Middle tier</span><span><i class="k-dot" style="background:var(--r2)"></i>Lower tier</span><span><i class="k-line"></i>Typical country in the region</span></div><span class="try"><i class="bi bi-hand-index" aria-hidden="true"></i>Hover a dot for the country</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block vz" id="recruitment-exploitation">
+    <div class="wrap-wide">
+      <h2>Recruitment and exploitation</h2>
+      <h3 class="vz-q">Do countries with high recruitment risk also have high exploitation risk?</h3>
+      <p class="vz-take" data-take="scatter"></p>
+      <p class="vz-how"><b>Recruitment risk</b> (across) covers conditions that make people easy to recruit into forced labor, such as poverty, debt and exclusion. <b>Exploitation risk</b> (up) covers conditions that keep people trapped once they are working, such as blocked exit and state-imposed labor. Each dot is one of <span data-meta="n_scored">184</span> scored countries.</p>
+      <div class="vz-stage">
+        <div class="vz-ctl"><span class="lab">Find a country</span><div class="cb" data-cb="scatter"></div></div>
+        <div class="vz-ctl"><span class="lab">Show regions</span><div class="vz-cks" data-cks="scatter"></div></div>
+        <div data-chart="scatter"></div>
+        <div class="vz-cap"><div class="vz-keys"><span><i class="k-dot" style="background:var(--r6)"></i>Higher-risk tier</span><span><i class="k-dot" style="background:var(--r4)"></i>Middle tier</span><span><i class="k-dot" style="background:var(--r2)"></i>Lower tier</span><span><i class="k-dot hollow"></i>Low confidence (two or more domains missing)</span></div><span class="try"><i class="bi bi-hand-index" aria-hidden="true"></i>Hover a dot for its scores; click to keep its label</span></div>
+      </div>
     </div>
   </section>
 </main>
@@ -60,6 +96,8 @@
 <footer id="site-footer" class="site-footer"></footer>
 
 <script src="../assets/site.js"></script>
+<script src="../assets/charts.js"></script>
+<script src="../assets/tour.js"></script>
 <script>
   FLSRI.loadScores().then(FLSRI.fillMeta);
   FLSRI.buildRankings();

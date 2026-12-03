@@ -18,6 +18,10 @@ import re, json, pathlib
 ROOT = pathlib.Path(__file__).parent
 CSS = (ROOT / "assets/styles.css").read_text()
 JS = (ROOT / "assets/site.js").read_text()
+TOUR_CSS = (ROOT / "assets/tour.css").read_text()   # guided tour
+CHARTS_CSS = (ROOT / "assets/charts.css").read_text()   # data charts 
+CHARTS_JS = (ROOT / "assets/charts.js").read_text()
+TOUR_JS = (ROOT / "assets/tour.js").read_text()
 
 PAGES = [
     ("index.html",            "index.html",        "Home"),
@@ -86,6 +90,9 @@ domains = (ROOT / "data/domains.json").read_text()
 _vintages_path = ROOT / "data/vintages.json"
 vintages_entry = (f'\n  "data/vintages.json": {_vintages_path.read_text()},'
                   if _vintages_path.exists() else "")
+# the charts (assets/charts.js) and the profiles momentum chips read these two
+regions = (ROOT / "data/regions.json").read_text()
+trends = (ROOT / "data/trends.json").read_text()
 
 # Per-route init: wrap each page's inline scripts in a function keyed by route.
 init_funcs = []
@@ -100,7 +107,9 @@ var FLSRI_DATA = {{{vintages_entry}
   "data/scores.json": {scores},
   "data/divergence.json": {divergence},
   "data/subnational.json": {subnational},
-  "data/domains.json": {domains}
+  "data/domains.json": {domains},
+  "data/regions.json": {regions},
+  "data/trends.json": {trends}
 }};
 // Shim fetch: serve inlined small data; large topojson falls back gracefully.
 (function(){{
@@ -135,8 +144,8 @@ ROUTER = """
   var inited = {};
   // Some ids (map-composite, country-pick, country-panel) appear on more than one
   // page. getElementById returns the first in document order, so inactive sections
-  // must give up their canonical ids to the active one. We park inactive ids under a
-  // data-oid attribute and restore them only on the active section.
+  // must give up their canonical ids to the active one. Inactive ids are parked under a
+  // data-oid attribute and restored only on the active section.
   function dedupeIds(activeRoute){
     document.querySelectorAll("section.route").forEach(function(s){
       var active = (s.getAttribute("data-route") === activeRoute);
@@ -194,6 +203,16 @@ ROUTER = """
     show();
   });
   window.addEventListener("hashchange", function(){ show(); });
+  // links built at runtime (rankings rows, map popups) still say foo.html#X: route them in-document
+  document.addEventListener("click", function(e){
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    var m = (a.getAttribute("href")||"").match(/^(?:\\.\\.\\/|pages\\/)*([a-z-]+)\\.html(#.*)?$/);
+    if (!m || !document.querySelector('section.route[data-route="' + m[1] + '"]')) return;
+    e.preventDefault();
+    location.hash = "#" + m[1] + (m[2] ? "/" + m[2].slice(1) : "");
+  });
   window.__flsriRouterShow = show;
 })();
 """
@@ -204,10 +223,12 @@ bundle = f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forced Labor Structural Risk Index</title>
-<meta name="description" content="The Forced Labor Structural Risk Index maps the structural conditions that enable forced labor across the world's countries — a single self-contained build.">
+<meta name="description" content="The Forced Labor Structural Risk Index maps the structural conditions that enable forced labor across the world's countries, in a single self-contained build.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 {CSS}
+{CHARTS_CSS}
+{TOUR_CSS}
 </style>
 </head>
 <body>
@@ -226,8 +247,14 @@ bundle = f"""<!doctype html>
 {JS}
 </script>
 <script>
+{CHARTS_JS}
+</script>
+<script>
 {INIT}
 {ROUTER}
+</script>
+<script>
+{TOUR_JS}
 </script>
 </body>
 </html>

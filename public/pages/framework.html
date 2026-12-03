@@ -6,6 +6,7 @@
 <title>The framework: FLSRI</title>
 <meta name="description" content="The Phase, Domain and Indicator structure behind the Forced Labor Structural Risk Index: how vulnerability and unchecked exploitation combine into a single structural-risk score.">
 <link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/tour.css">
 </head>
 <body>
 <header id="site-header" class="site-header"></header>
@@ -14,25 +15,25 @@
   <section class="hero">
     <div class="wrap">
       <p class="kicker">The framework</p>
-      <h1>How the index reads a country</h1>
-      <p class="lede">The Forced Labor Structural Risk Index is built from the logic of how forced labor operates as a system, not from a flat list of indicators. It moves through three layers: the <strong>phases</strong> of how exploitation comes about, the <strong>domains</strong> that make each phase concrete, and the <strong>indicators</strong> (real datasets) that give each domain a number. This page lays out that structure plainly.</p>
-      <p><span class="badge-ok">Validated structure &middot; scores read in tiers</span> <span class="muted"><small>The structure shown here is the one the published build scores; it passed its pre-registered validation suite, re-checked on the displayed build (see <a href="methodology.html">methodology</a>). The scores it produces are estimates of structural conditions, shown with uncertainty bands and read in tiers.</small></span></p>
+      <h1>How the index works</h1>
+      <p class="lede">The risk of forced labor in a country is shaped by several distinct risk profiles, each of which contributes to the wider risk landscape. The Forced Labor Structural Risk Index captures them in three layers: the <strong>phases</strong> of how exploitation comes about, the <strong>domains</strong> that form the risk surfaces within each phase, and the <strong>indicators</strong> (real datasets) that give each domain a number.</p>
+      <p><span class="badge-ok">Scores read in tiers</span> <span class="muted"><small>The structure shown here is the one the published build scores. The scores it produces are estimates of structural conditions, shown with uncertainty bands and read in tiers.</small></span></p>
     </div>
   </section>
 
   <!-- THREE LAYERS, ONE SCORE (narrative spine, carried from the original site) -->
   <section class="block">
     <div class="wrap">
-      <h2>Three layers, one score</h2>
+      <h2>Scoring</h2>
       <p>The index has a fixed shape. <strong>Indicators</strong> feed into <strong>domains</strong>, domains feed into <strong>phases</strong>, and the phases combine into a single <strong>composite score</strong> for each country. Every layer is on the same 0&ndash;1 scale: 0 is the lowest structural risk, 1 is the highest theoretical worst.</p>
       <div class="spine">
-        <div class="node"><div class="lvl">1</div><h4>Indicator</h4><p>A single measured quantity from a real dataset (the share of children in child labor, the strength of rule of law), rescaled to 0&ndash;1 against a fixed anchor.</p></div>
-        <div class="arrow">&rarr;</div>
-        <div class="node"><div class="lvl">2</div><h4>Domain</h4><p>A group of indicators measuring one mechanism. The domain score is the average of its indicators; missing ones are dropped, not zeroed.</p></div>
-        <div class="arrow">&rarr;</div>
-        <div class="node"><div class="lvl">3</div><h4>Phase</h4><p>One side of the structural claim: vulnerability to recruitment (R) or unchecked exploitation (E). A phase averages the domains inside it.</p></div>
-        <div class="arrow">&rarr;</div>
-        <div class="node"><div class="lvl">&radic;</div><h4>Composite</h4><p>The published score: the geometric mean of R and E. This is the number a country is ranked by.</p></div>
+        <div class="node"><div class="lvl">1</div><h3>Indicator</h3><p>A single measured quantity from a real dataset (the share of children in child labor, the strength of rule of law), rescaled to 0&ndash;1 against a fixed anchor.</p></div>
+        <div class="arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></div>
+        <div class="node"><div class="lvl">2</div><h3>Domain</h3><p>A group of indicators measuring one mechanism. The domain score is the average of its indicators; missing ones are dropped, not zeroed.</p></div>
+        <div class="arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></div>
+        <div class="node"><div class="lvl">3</div><h3>Phase</h3><p>One side of the structural claim: vulnerability to recruitment (R) or unchecked exploitation (E). A phase averages the domains inside it.</p></div>
+        <div class="arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></div>
+        <div class="node"><div class="lvl">&radic;</div><h3>Composite</h3><p>The published score: the geometric mean of R and E. This is the number a country is ranked by.</p></div>
       </div>
     </div>
   </section>
@@ -41,7 +42,7 @@
   <section class="block">
     <div class="wrap">
       <h2>The spine: vulnerability, then unchecked exploitation</h2>
-      <p>Forced labor needs two things to hold together: a population exposed to recruitment, and an environment in which exploiting that population goes unchecked. The index encodes this directly as two phase components (<strong>Recruitment (R)</strong> and <strong>Exploitation (E)</strong>) and combines them with a <strong>geometric mean</strong> rather than a simple average.</p>
+      <p>Forced labor requires both an exposed population and an environment where exploiting it goes unchecked. The index scores these as <strong>Recruitment (R)</strong> and <strong>Exploitation (E)</strong> and combines them with a <strong>geometric mean</strong> rather than a simple average.</p>
       <div class="combine-visual">
         <div class="term"><b class="gloss-link" data-gloss="phase-R">R</b><span>vulnerability to recruitment</span></div>
         <div class="op">&times;</div>
@@ -75,37 +76,37 @@
   <!-- DOMAINS -->
   <section class="block">
     <div class="wrap">
-      <h2>The domains</h2>
+      <h2 id="domains">The domains</h2>
       <p>Each phase resolves into domains: the concrete mechanisms through which the phase operates. Domains are averaged within their phase. Governance enters once, as a <strong class="gloss-link" data-gloss="governance-modulator">protective modulator</strong>: strong rule of law attenuates a domain&rsquo;s risk, weak rule of law leaves it largely intact.</p>
       <details class="why">
         <summary>Why disclose the governance link instead of removing it?</summary>
         <div class="why-body">
-          <p>Rule of law explains about two-thirds of the score, and the temptation is to strip that out so the index looks "independent" of governance. The build deliberately does not. Weak governance is one of the best-established structural drivers of forced labor: an index that scored fragile states as low-risk would be measuring the wrong thing. So the relationship is reported as a finding, and the harder point is proven instead: a forced-labor-specific signal (child labor) survives once governance is held constant, so the index is governance-<em>associated</em>, not governance with a new label. The <a href="simulate.html">simulation</a> allows the governance-shared share to be stripped directly, showing what residual remains.</p>
+          <p>Governance overlaps heavily with this index. Rule of law alone explains about 63 percent of the score, and governance and income together explain about 76 percent. Weak governance is one of the best-established structural drivers of forced labor, and an index that scored fragile states as low-risk would be measuring the wrong thing. Therefore, the governance indicators stay in, and the overlap is reported as a finding. The score is best read as a profile of structural conditions, and not as a measure separate from governance and development. The <a href="simulate.html">simulation</a> lets you remove the share the score has in common with governance and see what remains.</p>
         </div>
       </details>
 
       <h3>Recruitment domains: who is made vulnerable</h3>
-      <table class="data">
-        <thead><tr><th>Domain</th><th>What it captures</th></tr></thead>
+      <table class="data domain-table">
+        <thead><tr><th>Domain</th><th>What it captures</th><th>In the real world</th></tr></thead>
         <tbody>
-          <tr><td><strong class="gloss-link" data-gloss="economic-precarity">Economic precarity</strong></td><td>Poverty, informality, and income insecurity that force acceptance of dangerous work.</td></tr>
-          <tr><td><strong class="gloss-link" data-gloss="debt-financialized-dependency">Debt &amp; financialized dependency</strong></td><td>Recruitment-fee and migration debt, and the financial dependence that converts a job into bondage.</td></tr>
-          <tr><td><strong class="gloss-link" data-gloss="ascriptive-exclusion">Ascriptive exclusion</strong></td><td>Exclusion by caste, ethnicity, or minority status that channels groups into exploitable work.</td></tr>
-          <tr><td><strong class="gloss-link" data-gloss="gender-structuring">Gendered labor</strong></td><td>Gendered segmentation of labor that concentrates risk in feminized and hidden sectors.</td></tr>
-          <tr><td><strong class="gloss-link" data-gloss="age-childhood-structuring">Age &amp; childhood structuring</strong></td><td>The presence of child labor and the structures that route minors into work.</td></tr>
-          <tr><td><strong class="gloss-link" data-gloss="legal-non-recognition">Legal non-recognition</strong></td><td>Statelessness and absent legal status that strip workers of protection and recourse.</td></tr>
-          <tr><td><strong class="gloss-link" data-gloss="constrained-mobility">Constrained mobility</strong></td><td>Restrictions (including sponsorship regimes) that tie a worker&rsquo;s legal status to an employer.</td></tr>
-          <tr><td><strong class="gloss-link" data-gloss="structural-disruption">Structural disruption</strong></td><td>Conflict, displacement, and disaster shocks that abruptly enlarge the vulnerable population.</td></tr>
+          <tr><td><strong class="gloss-link" data-gloss="economic-precarity">Economic precarity</strong></td><td>Poverty, informality, and income insecurity that force acceptance of dangerous work.</td><td class="eg">About two billion people, more than 61% of the world&rsquo;s workers, are in informal employment with no contract or social protection, so one illness or lost harvest can push a household into borrowing on any terms. <span class="src">ILO, <a href="https://www.ilo.org/resource/news/more-60-cent-worlds-employed-population-are-informal-economy">More than 60 per cent of the world&rsquo;s employed population are in the informal economy</a> (2018).</span></td></tr>
+          <tr><td><strong class="gloss-link" data-gloss="debt-financialized-dependency">Debt &amp; financialized dependency</strong></td><td>Recruitment-fee and migration debt, and the financial dependence that converts a job into bondage.</td><td class="eg">In Pakistan&rsquo;s brick kilns, families take a cash advance (<em>peshgi</em>) to cover an illness or a wedding, then repay it in labor while living costs are added to the debt, which can pass between generations. <span class="src">ILO, <a href="https://www.ilo.org/publications/unfree-labour-pakistan-work-debt-and-bondage-brick-kilns">Unfree labour in Pakistan: work, debt and bondage in brick kilns</a> (2004).</span></td></tr>
+          <tr><td><strong class="gloss-link" data-gloss="ascriptive-exclusion">Ascriptive exclusion</strong></td><td>Exclusion by caste, ethnicity, or minority status that channels groups into exploitable work.</td><td class="eg">Bonded labor in South Asia falls heavily on Dalit communities and other marginalized caste and minority groups, who have the fewest outside options and the least protection. <span class="src">International Dalit Solidarity Network, <a href="https://idsn.org/key-issues/caste-based-slavery/">Caste-based slavery</a>.</span></td></tr>
+          <tr><td><strong class="gloss-link" data-gloss="gender-structuring">Gendered labor</strong></td><td>Gendered segmentation of labor that concentrates risk in feminized and hidden sectors.</td><td class="eg">Women and girls are 4.9 million of the 6.3 million people in forced commercial sexual exploitation. <span class="src">ILO, <a href="https://www.ilo.org/topics-and-sectors/forced-labour-modern-slavery-and-trafficking-persons/data-and-research-forced-labour">forced labour statistics</a> (2022 estimates).</span></td></tr>
+          <tr><td><strong class="gloss-link" data-gloss="age-childhood-structuring">Age &amp; childhood structuring</strong></td><td>The presence of child labor and the structures that route minors into work.</td><td class="eg">138 million children were in child labor in 2024, 54 million of them in hazardous work. <span class="src">ILO and UNICEF, <a href="https://www.ilo.org/resource/news/despite-progress-child-labour-still-affects-138-million-children-globally">Child Labour: Global estimates 2024</a> (2025).</span></td></tr>
+          <tr><td><strong class="gloss-link" data-gloss="legal-non-recognition">Legal non-recognition</strong></td><td>Statelessness and absent legal status that strip workers of protection and recourse.</td><td class="eg">In 2025 Thailand began fast-tracking nationality or permanent residence for more than 480,000 stateless people. Its interior minister said that a person without legal status is &ldquo;vulnerable to exploitation&rdquo;, because without papers informal work with no legal recourse is often the only option. <span class="src">UNHCR, <a href="https://www.unhcr.org/th/en/news/press-releases/thailand-moves-forward-historic-statelessness-resolution">Thailand moves forward with historic statelessness resolution</a> (2025).</span></td></tr>
+          <tr><td><strong class="gloss-link" data-gloss="constrained-mobility">Constrained mobility</strong></td><td>Restrictions (including sponsorship regimes) that tie a worker&rsquo;s legal status to an employer.</td><td class="eg">Until 2020, migrant workers in Qatar needed their employer&rsquo;s permission to change jobs, and until 2018 most also needed an exit permit to leave. Reforms removed both; enforcement decides how much changes in practice. <span class="src">ILO, <a href="https://www.ilo.org/resource/news/landmark-labour-reforms-signal-end-kafala-system-qatar">Landmark labour reforms signal end of kafala system in Qatar</a>; HRW, <a href="https://www.hrw.org/news/2020/09/24/qatar-significant-labor-and-kafala-reforms">Qatar: significant labor and kafala reforms</a> (2020).</span></td></tr>
+          <tr><td><strong class="gloss-link" data-gloss="structural-disruption">Structural disruption</strong></td><td>Conflict, displacement, and disaster shocks that abruptly enlarge the vulnerable population.</td><td class="eg">Within two months of Nepal&rsquo;s 2015 earthquakes, UNICEF reported that at least 245 children had been intercepted from trafficking or from unnecessary or illegal placement in children&rsquo;s homes, as families who lost homes and income became easier to target. <span class="src">UN News, <a href="https://news.un.org/en/story/2015/06/502262">Nepal: in earthquakes&rsquo; wake, UNICEF speeds up response to prevent child trafficking</a> (2015); Gyawali, Keeling &amp; Kallestrup, <a href="https://www.cambridge.org/core/journals/disaster-medicine-and-public-health-preparedness/article/human-trafficking-in-nepal-postearthquake-risk-and-response/46ADD62FB1A0E9EC6818EFAFC3FE55E9">Human trafficking in Nepal: post-earthquake risk and response</a>.</span></td></tr>
         </tbody>
       </table>
 
       <h3>Exploitation domains: where it runs unchecked</h3>
-      <table class="data">
-        <thead><tr><th>Domain</th><th>What it captures</th></tr></thead>
+      <table class="data domain-table">
+        <thead><tr><th>Domain</th><th>What it captures</th><th>In the real world</th></tr></thead>
         <tbody>
-          <tr><td><strong class="gloss-link" data-gloss="economic-structure-demand">Economic structure &amp; demand</strong></td><td>The sectoral demand for cheap, coercible labor: the strongest-sourced exploitation domain in the published build.</td></tr>
-          <tr><td><strong class="gloss-link" data-gloss="foreclosed-exit-structural">Foreclosed exit (structural)</strong></td><td>Monopsony and exit-cost structures that make leaving impossible. <span class="muted">Flagged: its generating signal is under-sourced; carried as a low-confidence stand-in.</span></td></tr>
-          <tr><td><strong class="gloss-link" data-gloss="state-production-of-unfreedom">State production of unfreedom</strong></td><td>State-imposed and state-tolerated coercion. <span class="muted">Flagged: runs on a partial driver set.</span></td></tr>
+          <tr><td><strong class="gloss-link" data-gloss="economic-structure-demand">Economic structure &amp; demand</strong></td><td>The sectoral demand for cheap, coercible labor: the strongest-sourced exploitation domain in the published build.</td><td class="eg">Five sectors hold almost 90% of forced labor in the private economy: services, manufacturing, construction, agriculture and domestic work. They share seasonal or project-based demand, thin margins and workplaces that are hard to inspect. <span class="src">UN News, <a href="https://news.un.org/en/story/2022/09/1126421">50 million people worldwide in modern slavery</a> (2022), reporting the ILO Global Estimates.</span></td></tr>
+          <tr><td><strong class="gloss-link" data-gloss="foreclosed-exit-structural">Foreclosed exit (structural)</strong></td><td>Monopsony and exit-cost structures that make leaving impossible. <span class="muted">Flagged: its generating signal is under-sourced; carried as a low-confidence stand-in.</span></td><td class="eg">Migrant fishers on Thai-linked boats spent months at sea with no way to leave; the EU&rsquo;s trade warning to Thailand over illegal fishing ran from 2015 to January 2019. <a href="../index.html#phase-exploitation">Full case on the home page</a>. <span class="src">Eco-Business, <a href="https://www.eco-business.com/news/activists-warn-of-gaps-as-eu-lifts-ban-threat-on-thai-fishing-industry">Activists warn of gaps as EU lifts ban threat</a> (2019).</span></td></tr>
+          <tr><td><strong class="gloss-link" data-gloss="state-production-of-unfreedom">State production of unfreedom</strong></td><td>State-imposed and state-tolerated coercion. <span class="muted">Flagged: runs on a partial driver set.</span></td><td class="eg">3.9 million people are in forced labor imposed by states. In 2016 a UN Commission of Inquiry found that Eritrea&rsquo;s open-ended national service, meant to last 18 months, amounted to enslavement; Eritrea rejects the finding. <span class="src">ILO, Walk Free &amp; IOM, <a href="https://www.ilo.org/publications/major-publications/global-estimates-modern-slavery-forced-labour-and-forced-marriage">Global Estimates</a> (2022); UN News, <a href="https://news.un.org/en/node/531522">Crimes against humanity committed in Eritrea, warns UN group</a> (2016).</span></td></tr>
         </tbody>
       </table>
       <p class="muted"><small>The domains that are thinly sourced are named rather than hidden. Two of the three Exploitation domains are sub-floor by design, so the Exploitation phase rests heavily on Economic Structure &amp; Demand. This is the single largest construct-validity caveat in the index, and it is documented in full in the methodology and on the <a href="limitations.html">limitations</a> page.</small></p>
@@ -127,15 +128,15 @@
   <section class="block">
     <div class="wrap">
       <h2>From raw data to a score</h2>
-      <p>The pipeline is deliberately legible. Established cross-national datasets are pulled and normalized to a common country key, each series is standardized to 0&ndash;1 against a fixed anchor with its risk direction set explicitly, indicators are averaged into domains, domains into the two phases, and the phases into the composite by geometric mean. Coverage is recorded at every step, and a country is scored only where enough of its inputs survive the coverage floor.</p>
+      <p>The index is built from established cross-national datasets. Data were pulled for a fixed list of 195 countries, and missing values stay missing. Counts are first put on a per-person basis, such as per 100,000 people. Each indicator is then rescaled from 0 to 1 between a fixed floor and ceiling taken from the literature or a published standard, with its risk direction set explicitly. Indicators are averaged into domains, domains into the two phases, and the phases into the composite by geometric mean. Coverage is recorded at every step, and a country is scored only where enough of its inputs clear the coverage floor.</p>
       <div class="spine" style="grid-template-columns:1fr auto 1fr auto 1fr auto 1fr">
-        <div class="node"><div class="lvl">&middot;</div><h4>Pull &amp; key</h4><p>Source series joined on a single 195-country key, missing left missing.</p></div>
-        <div class="arrow">&rarr;</div>
-        <div class="node"><div class="lvl">&middot;</div><h4>Standardize</h4><p>Each series to 0&ndash;1 on a fixed anchor; risk direction set explicitly.</p></div>
-        <div class="arrow">&rarr;</div>
-        <div class="node"><div class="lvl">&middot;</div><h4>Aggregate</h4><p>Indicators&rarr;domains&rarr;phases by average; drop-and-re-average on gaps.</p></div>
-        <div class="arrow">&rarr;</div>
-        <div class="node"><div class="lvl">&middot;</div><h4>Combine</h4><p>R and E by geometric mean; coverage floor decides who is scored.</p></div>
+        <div class="node"><div class="lvl">&middot;</div><h3>Pull &amp; key</h3><p>Source series joined on a single 195-country key, missing left missing.</p></div>
+        <div class="arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></div>
+        <div class="node"><div class="lvl">&middot;</div><h3>Standardize</h3><p>Each series to 0&ndash;1 on a fixed anchor; risk direction set explicitly.</p></div>
+        <div class="arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></div>
+        <div class="node"><div class="lvl">&middot;</div><h3>Aggregate</h3><p>Indicators&rarr;domains&rarr;phases by average; drop-and-re-average on gaps.</p></div>
+        <div class="arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></div>
+        <div class="node"><div class="lvl">&middot;</div><h3>Combine</h3><p>R and E by geometric mean; coverage floor decides who is scored.</p></div>
       </div>
       <p class="muted"><small>The exact source list, anchors, directions and coverage live in the <a href="methodology.html">methodology</a> and the codebook.</small></p>
     </div>
@@ -144,17 +145,17 @@
   <!-- HONEST FINDINGS -->
   <section class="block">
     <div class="wrap">
-      <h2>What the published index actually shows</h2>
+      <h2>What the published index shows</h2>
       <div class="takeaways">
         <div class="takeaway">
           <p class="num">01</p>
           <h3>Governance is most of the signal, and the build says so.</h3>
-          <p>Rule of law explains roughly 63 percent of the composite (R&sup2;&nbsp;=&nbsp;0.628). That is disclosed as a finding, not hidden: weak governance is itself a core structural driver. But over a third of the variation is something else, and a forced-labor-specific signal (child labor) survives once governance is held constant.</p>
+          <p>Rule of law explains roughly 63 percent of the composite (R&sup2;&nbsp;=&nbsp;0.628). That is disclosed as a finding, not hidden: weak governance is itself a core structural driver. Over a third of the variation is not explained by rule of law, but most of that remainder tracks income: governance and income together explain about 76 percent. An earlier child-labor signal beyond governance weakens to near zero once income is held constant, so it is not claimed here.</p>
         </div>
         <div class="takeaway">
           <p class="num">02</p>
           <h3>National averages hide the corridors that matter.</h3>
-          <p>Within many countries, risk concentrates in specific regions a single national figure conceals: Thailand&rsquo;s northeast, the Philippine Cordillera. The <a href="explore.html">subnational maps</a> bring those hidden corridors into view; risk also clusters regionally across borders (global Moran&rsquo;s&nbsp;I 0.49&ndash;0.57 across spatial-weight choices; see <a href="methodology.html">methodology</a>).</p>
+          <p>Within many countries, risk concentrates in specific regions a single national figure conceals: Thailand&rsquo;s northeast, the Philippine Cordillera. The <a href="explore.html">subnational maps</a> bring those hidden corridors into view; risk also clusters regionally across borders (global Moran&rsquo;s&nbsp;I 0.68 on the current composite; see <a href="methodology.html">methodology</a>).</p>
         </div>
         <div class="takeaway">
           <p class="num">03</p>
@@ -167,12 +168,13 @@
 
   <section class="block">
     <div class="wrap">
-      <div class="note"><p style="margin:0">Want to see how sensitive the structure is to these choices? The <a href="simulate.html">simulation</a> recomputes the whole field live (reweight the two phases, switch the combining operator, or strip the governance-shared share) using the real R and E scores behind every country. It is a what-if on the assumptions, not a forecast of outcomes.</p></div>
+      <div class="note"><p style="margin:0">Want to see how sensitive the structure is to these choices? The <a href="simulate.html">simulation</a> recomputes the whole field live (reweight the two phases, switch the combining operator, or strip the governance-shared share) using the real R and E scores behind every country. It is a test of the assumptions, not a forecast of outcomes.</p></div>
     </div>
   </section>
 </main>
 
 <footer id="site-footer" class="site-footer"></footer>
 <script src="../assets/site.js"></script>
+<script src="../assets/tour.js"></script>
 </body>
 </html>

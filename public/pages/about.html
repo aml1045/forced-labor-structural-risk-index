@@ -6,6 +6,7 @@
 <title>About: FLSRI</title>
 <meta name="description" content="About the Forced Labor Structural Risk Index: what it is, how it was built and the data behind it.">
 <link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/tour.css">
 </head>
 <body>
 <header id="site-header" class="site-header"></header>
@@ -21,7 +22,7 @@
 
   <section class="block">
     <div class="wrap">
-      <h2>What it is, in one paragraph</h2>
+      <h2>What the index measures</h2>
       <p>Forced labor is hard to count and easy to hide. Rather than estimate how many people are exploited (a figure that is slow, uneven, and missing for much of the world), the index measures the conditions that produce exploitation: the vulnerability that exposes people to coercive recruitment, and the environment in which exploiting them goes unchecked. It scores 184 of roughly 195 countries on a 0-to-1 scale, leaving the rest unscored where the data cannot support a fair comparison. It is a tool for prevention and triage, meant to be read alongside on-the-ground knowledge, not in place of it.</p>
     </div>
   </section>
@@ -30,7 +31,7 @@
     <div class="wrap">
       <h2>How it was built</h2>
       <p>The index is organized as a Phase &rarr; Domain &rarr; Indicator model, described in full on <a href="framework.html">The framework</a> and <a href="methodology.html">Methodology</a>. Conceptual signals were each mapped to a real, established cross-national dataset, standardized to a common absolute-anchored 0-to-1 scale, and combined with a geometric mean that requires both vulnerability and unchecked exploitation to be present before a country scores high. Missing data is handled by re-averaging over the indicators that remain, subject to a coverage floor; it is never silently treated as zero, and countries below the floor are left unscored rather than imputed.</p>
-      <p>The build passed a pre-registered validation suite: it is strongly but not wholly explained by governance (about a third of its variation is independent of rule-of-law), it carries a forced-labor-specific signal that survives holding governance constant, its two components are distinct, and its top and bottom tiers are stable under perturbation. The one criterion it did not meet, convergence against an external prevalence estimate, is reported, because no clean, governance-independent prevalence benchmark exists to test against. That gap is the reason a structural index is worth building.</p>
+      <p>The build was assessed against a test suite with criteria fixed in advance. It is strongly explained by governance (rule of law accounts for about 63 percent of its variation, and governance and income together about 76 percent), its two components are distinct, and its top and bottom tiers are stable under perturbation. Two things were not demonstrated, and both are reported: convergence against an external prevalence estimate, and a forced-labor-specific signal beyond governance and income. No clean, governance-independent prevalence benchmark exists to test against. That gap is the reason a structural index is worth building.</p>
     </div>
   </section>
 
@@ -40,6 +41,7 @@
       <p>Composite scores and rankings shown across this site are read directly from the published build output (exported to the site as <code>data/scores.json</code>); no figure on the site is entered by hand. The index draws on established cross-national datasets spanning governance, labor, financial access, migration and displacement, child labor, and disaster exposure; the per-indicator source list with citations and access dates lives in the index&rsquo;s codebook and is summarized on the <a href="limitations.html">Limitations &amp; sources</a> page.</p>
       <ul>
         <li><strong>Country boundaries</strong> for the world map are from <a href="https://github.com/topojson/world-atlas">world-atlas</a>, derived from <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain). Small island states absent from the 1:50m geometry render as no-data rather than being faked.</li>
+        <li><strong>Map projection.</strong> All world maps use the <a href="https://equal-earth.com/">Equal Earth</a> projection (&Scaron;avri&ccaron;, Patterson and Jenny, 2018). It is equal-area, so every country appears at its true relative size, and it is the projection the UN General Assembly voted to promote in September 2026.</li>
         <li><strong>The sub-national risk surface</strong> is derived from IPUMS-International census microdata for 97 countries, with disaster-shock exposure from the Geocoded Disasters (GDIS) dataset; the shipped map carries 1,732 first-level administrative regions across 92 countries, of which roughly 1,450 regions in 79 countries pass reliability filtering and carry a risk score.</li>
         <li><strong>Composite and component scores</strong> are the published build output (see <a href="methodology.html">methodology</a>).</li>
       </ul>
@@ -55,5 +57,6 @@
 
 <footer id="site-footer" class="site-footer"></footer>
 <script src="../assets/site.js"></script>
+<script src="../assets/tour.js"></script>
 </body>
 </html>

@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forced Labor Structural Risk Index</title>
-<meta name="description" content="The Forced Labor Structural Risk Index maps the measurable conditions that let forced labor take root across the world's countries, scoring 184 of them where the data support a fair comparison.">
+<meta name="description" content="The Forced Labor Structural Risk Index maps the measurable conditions that enable forced labor across the world's countries, scoring 184 of them where the data support a fair comparison.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/charts.css">
+<link rel="stylesheet" href="assets/tour.css">
 </head>
 <body>
 <header id="site-header" class="site-header"></header>
@@ -18,23 +20,24 @@
       <div class="home-hero-grid">
         <div class="home-hero-copy">
           <p class="kicker">Forced Labor Structural Risk Index</p>
-          <h1>Forced labor is a crime. It takes root in measurable conditions. This index maps where.</h1>
-          <p class="lede">Forced labor is largely hidden: in informal work, across borders, and behind opaque finance. The conditions that allow it to take root, however, are observable, and they vary considerably from one country to the next. This index maps those conditions across <strong>184</strong> countries, measuring the structural environment that enables forced labor rather than estimating its prevalence.</p>
+          <h1>Mapping the conditions that enable forced labor in 184 countries.</h1>
+          <p class="lede">Forced labor is largely hidden: in informal work, across borders, and behind opaque finance. The conditions that allow it to take root, however, are observable, and they vary considerably from one country to the next. This index maps those conditions across 184 countries, measuring the structural environment that enables forced labor rather than estimating its prevalence.</p>
           <div class="hero-cta">
-            <a href="pages/explore.html" class="btn btn-primary">Explore the map &rarr;</a>
+            <a href="pages/explore.html" class="btn btn-primary">Explore the map <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
             <a href="pages/rankings.html" class="btn btn-ghost">See the rankings</a>
+            <button type="button" class="btn btn-ghost tour-home" data-tour-start>Take the tour</button>
           </div>
         </div>
         <div class="home-hero-map">
-          <span class="home-map-badge">Preview</span>
-          <div id="home-map" class="home-map" aria-label="World map of structural forced-labor risk; open the Explore page for the full interactive version"></div>
-          <p class="home-map-cap"><span id="home-map-count">184 countries</span> on a 0&ndash;1 structural-risk scale. This is a small preview; the full, interactive map lives on <a href="pages/explore.html">Explore &rarr;</a></p>
+          <div id="home-map" class="home-map" aria-hidden="true"></div>
+          <a class="home-map-open" href="pages/explore.html" aria-label="World map of structural forced-labor risk. Explore the map"><span class="home-map-pill">Explore the map &rarr;</span></a>
+          <p class="home-map-cap">Structural risk scores for <span id="home-map-count">184 countries</span>, on a scale from 0 to 1. The <a href="pages/explore.html">map explorer</a> provides country detail, regional layers and caveats.</p>
         </div>
       </div>
       <div class="home-findings">
         <div class="hf"><span class="hf-k">Highest structural risk</span><span class="hf-v" id="hf-top">&ndash;</span></div>
-        <div class="hf"><span class="hf-k">Lowest</span><span class="hf-v" id="hf-bottom">&ndash;</span></div>
-        <div class="hf hf-wide"><span class="hf-k">Hidden by the national average</span><span class="hf-v">Thailand&rsquo;s Isan belt reaches a local risk near <strong>0.78</strong> and the Philippine Cordillera near <strong>0.71</strong>, while their national figures appear unremarkable. <a href="pages/explore.html">See the sub-national layer &rarr;</a></span></div>
+        <div class="hf"><span class="hf-k">Lowest structural risk</span><span class="hf-v" id="hf-bottom">&ndash;</span></div>
+        <div class="hf hf-wide"><span class="hf-k">Sub-national variation</span><span class="hf-v">Structural risk in Thailand&rsquo;s Isan region approaches <strong>0.78</strong>, and in the Philippine Cordillera <strong>0.71</strong>, although both national figures appear unremarkable. <a href="pages/explore.html">View the sub-national layer &rarr;</a></span></div>
       </div>
     </div>
   </section>
@@ -42,66 +45,128 @@
   <!-- INVITATION: surface the interactive content up front -->
   <section class="block">
     <div class="wrap">
-      <h2>See the data</h2>
+      <h2>Interactive resources</h2>
       <div class="offer-grid offer-grid-5">
-        <div class="offer">
+        <a class="offer" href="pages/explore.html">
           <p class="of-tag">Map</p>
           <h3>Explore</h3>
           <p>The country risk map, with the sub-national hotspot layer and the labor-flow corridors beneath it.</p>
-          <a href="pages/explore.html" class="of-link">Open the map &rarr;</a>
-        </div>
-        <div class="offer">
+          <span class="of-link">Open the map <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+        </a>
+        <a class="offer" href="pages/rankings.html">
           <p class="of-tag">Ranked</p>
           <h3>Rankings</h3>
           <p>All 184 scored countries, sortable, with the not-scored cases shown openly.</p>
-          <a href="pages/rankings.html" class="of-link">See rankings &rarr;</a>
-        </div>
-        <div class="offer">
+          <span class="of-link">See rankings <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+        </a>
+        <a class="offer" href="pages/profiles.html">
           <p class="of-tag">Per country</p>
           <h3>Country profiles</h3>
           <p>One country&rsquo;s phase and domain breakdown, its radar, and the research behind each domain.</p>
-          <a href="pages/profiles.html" class="of-link">Browse profiles &rarr;</a>
-        </div>
-        <div class="offer">
-          <p class="of-tag">What-if</p>
+          <span class="of-link">Browse profiles <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+        </a>
+        <a class="offer" href="pages/simulate.html">
+          <p class="of-tag">Test it</p>
           <h3>Simulation</h3>
           <p>Move a country&rsquo;s domains, weights, or operator and watch its score and rank recompute live.</p>
-          <a href="pages/simulate.html" class="of-link">Run a simulation &rarr;</a>
-        </div>
-        <div class="offer">
+          <span class="of-link">Run a simulation <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+        </a>
+        <a class="offer" href="pages/indicators.html">
           <p class="of-tag">Sources</p>
           <h3>Indicators &amp; sources</h3>
           <p>Every indicator, its data source and coverage, and the documented gaps.</p>
-          <a href="pages/indicators.html" class="of-link">See the data &rarr;</a>
-        </div>
+          <span class="of-link">See the data <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- WHAT IT MEASURES: tight, R and E in plain words -->
-  <section class="block">
+  <!-- BEYOND THE RANKING: findings and uses -->
+  <section class="block" id="beyond-the-ranking">
     <div class="wrap">
-      <h2>What this measures</h2>
-      <p>The index reads a country through a structural lens. It scores the <strong>conditions</strong> that enable forced labor rather than its prevalence. A high score indicates that those enabling conditions are strongly present, not that a specified number of people are exploited. The composite combines the two phase components forced labor requires:</p>
-      <div class="re-pair">
-        <div class="re-cell"><b>R: vulnerability to recruitment</b><span>who is exposed, through poverty, debt, blocked mobility, exclusion, and displacement.</span></div>
-        <div class="re-op" aria-hidden="true">&times;</div>
-        <div class="re-cell"><b>E: conditions for unchecked exploitation</b><span>whether exploiting them runs without consequence, through weak enforcement, high-risk sectors, and blocked exit.</span></div>
+      <h2>Beyond the ranking</h2>
+      <div class="offer-grid offer-grid-3">
+        <a class="offer" href="pages/intervention.html">
+          <p class="of-tag">Intervention</p>
+          <h3>Where to break the cycle</h3>
+          <p>The index also maps where the conditions that enable forced labor are most open to change: the drivers, disruptors and levers behind each country's score, by phase.</p>
+          <span class="of-link">See the levers <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+        </a>
+        <a class="offer" href="pages/policymakers.html">
+          <p class="of-tag">Use</p>
+          <h3>What it tells policymakers</h3>
+          <p>How to read the scores to direct attention before harm is visible, and what the index does not say.</p>
+          <span class="of-link">Read the guidance <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+        </a>
+        <a class="offer" href="pages/limitations.html">
+          <p class="of-tag">Limits</p>
+          <h3>What it can and cannot support</h3>
+          <p>The limits a reader needs to know, including where the evidence runs out.</p>
+          <span class="of-link">See the limits <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+        </a>
       </div>
-      <p class="muted"><small>The two are combined with a geometric mean, so a country scores high only when both are present. A low value on either side pulls the whole score down. <a href="pages/framework.html">How the index works</a> &middot; <a href="pages/methodology.html">Methodology &amp; limits</a></small></p>
+    </div>
+  </section>
+
+  <!-- WHAT FORCED LABOR IS: definition, scale, ILO indicators -->
+  <section class="block" id="what-is-forced-labor">
+    <div class="wrap">
+      <h2>Defining forced labor</h2>
+      <p>Forced labor is prohibited under international law, and its definition derives from the ILO Forced Labour Convention, 1930 (No. 29), which holds 181 ratifications and is among the most widely ratified ILO conventions. Its elimination by 2030 constitutes target 8.7 of the UN Sustainable Development Goals.</p>
+      <blockquote class="def-quote">&ldquo;All work or service which is exacted from any person under the menace of any penalty and for which the said person has not offered himself voluntarily.&rdquo;<cite>ILO Forced Labour Convention, 1930 (No. 29), Article 2(1)</cite></blockquote>
+      <p>Under this definition, forced labor rests on two elements. The person has not freely consented to the work, or can no longer freely leave it, and a penalty or the threat of one compels them to remain: threats, debt, a confiscated passport, withheld wages or the risk of losing legal status. Low pay or poor working conditions alone do not constitute forced labor; coercion is the defining threshold. Research describes a continuum running from decent work through labor exploitation to forced labor (Skrivankova, 2010), and the index measures the structural conditions associated with movement along it. The penalty is seldom physical confinement. More often it is a debt that grows faster than it can be repaid, or a visa that is lost if the worker leaves the job.</p>
+
+      <div class="fl-stats">
+        <div class="fl-stat"><b>27.6 million</b><span>people in forced labor on any given day in 2021</span><small>ILO, Walk Free &amp; IOM, <a href="https://www.ilo.org/publications/major-publications/global-estimates-modern-slavery-forced-labour-and-forced-marriage">Global Estimates of Modern Slavery</a> (2022)</small></div>
+        <div class="fl-stat"><b>86%</b><span>imposed by private actors (businesses, recruiters, individuals). The remaining 3.9 million are in forced labor imposed by states.</span><small>ILO, Walk Free &amp; IOM, <a href="https://www.ilo.org/publications/major-publications/global-estimates-modern-slavery-forced-labour-and-forced-marriage">Global Estimates of Modern Slavery</a> (2022)</small></div>
+        <div class="fl-stat"><b>US$236 billion</b><span>in illegal profits from forced labor each year, up 37% since 2014</span><small>ILO, <a href="https://www.ilo.org/publications/profits-and-poverty-economics-forced-labour-1">Profits and Poverty: The Economics of Forced Labour</a> (2024)</small></div>
+      </div>
+
+      <p>In practice, forced labor is identified through the eleven <em>ILO Indicators of Forced Labour</em>. A single indicator may be sufficient, although several more often appear together:</p>
+      <ul class="ind-list" aria-label="ILO indicators of forced labour (hover or focus a term for a plain-language summary)">
+        <li tabindex="0" data-def="Taking advantage of a worker's vulnerable position, such as not knowing the local language or laws, having few livelihood options, belonging to a minority group or having a disability, to impose conditions they would not otherwise accept.">Abuse of vulnerability</li><li tabindex="0" data-def="Not delivering what was promised about the job, such as the pay, hours, location or conditions, whether the promise was spoken or written.">Deception</li><li tabindex="0" data-def="Locking workers up or guarding them, at work or in transport, or controlling their movements with cameras, guards or employer agents who accompany them outside.">Restriction of movement</li><li tabindex="0" data-def="Keeping a worker cut off from the outside world: in a remote location, behind closed doors, or with their phone taken, so they cannot reach family or ask for help.">Isolation</li><li tabindex="0" data-def="Physical or sexual violence against a worker, their family or close associates, including abduction or forcing drugs or alcohol, used to control them or force them to work.">Physical and sexual violence</li><li tabindex="0" data-def="Threats made when a worker complains or wants to quit: violence, reporting them to immigration authorities, loss of wages or housing, sacking family members, or worse conditions.">Intimidation and threats</li><li tabindex="0" data-def="Holding a worker's identity documents or other valuable possessions so they cannot get them on demand and fear losing them if they leave the job.">Retention of identity documents</li><li tabindex="0" data-def="Refusing to pay, or systematically delaying pay, as a way to keep a worker from leaving.">Withholding of wages</li><li tabindex="0" data-def="Tying a worker to the job through a debt, such as advances, loans or recruitment costs, that is inflated, manipulated or inherited so it cannot be paid off.">Debt bondage</li><li tabindex="0" data-def="Conditions that are degrading or dangerous, beyond what the worker would freely accept or what national law allows.">Abusive working and living conditions</li><li tabindex="0" data-def="Being made to work hours or days beyond legal limits, with no breaks or days off, or on call around the clock, often under threat or just to earn the minimum wage.">Excessive overtime</li>
+      </ul>
+      <p class="src">Source: ILO, <a href="https://www.ilo.org/publications/ilo-indicators-forced-labour-1">ILO Indicators of Forced Labour</a> (2012; revised 2025).</p>
+
+    </div>
+  </section>
+
+  <!-- WHAT IT MEASURES, AND WHY THREE PHASES: routine activity theory, R x E, Monetization as lens -->
+  <section class="block" id="what-it-measures">
+    <div class="wrap">
+      <h2>Conceptual framework</h2>
+      <p>The ILO indicators are designed to identify forced labor in individual cases. The index operates at a different level of analysis, assessing the structural <strong>conditions</strong> in each country that research and agency evidence associate with forced labor. A high score reflects the strength of those conditions and is not an estimate of how many people are affected.</p>
+      <p>The index is grounded in <em>routine activity theory</em> (Cohen and Felson, 1979), a criminological framework in which crime becomes likely when a motivated offender and a suitable target meet in the absence of a capable guardian. Although forced labor takes many forms, research on it finds a similar convergence across very different settings: a supply of people with few alternatives, an environment where coercion carries little risk, and a way to convert their labor into retained profit. Therefore, the index follows that sequence as three phases, and the published score combines the first two:</p>
+      <div class="re-pair re-phases" role="group" aria-label="The three phases and the published score">
+        <div class="re-tag re-tag-score" aria-hidden="true"><span>Published score</span></div>
+        <div class="re-tag re-tag-lens" aria-hidden="true"><span>Separate lens</span></div>
+        <div class="re-cell"><span class="mono-l" aria-hidden="true">R</span><b>Recruitment (suitable target)</b><span>Exposure of the population through poverty, debt, restricted mobility, exclusion and displacement. Indicators such as <em>abuse of vulnerability</em> and <em>deception</em> are most visible in this phase.</span></div>
+        <div class="re-op" aria-hidden="true">&times;</div>
+        <div class="re-cell"><span class="mono-l" aria-hidden="true">E</span><b>Exploitation (motivated offender, absent guardian)</b><span>Impunity for exploitation, through weak enforcement, high-risk sectors and foreclosed exit. Indicators such as <em>debt bondage</em>, <em>restriction of movement</em> and <em>retention of documents</em> are most visible in this phase.</span></div>
+        <div class="re-cell re-lens"><span class="mono-l" aria-hidden="true">M</span><b>Monetization (analytical lens)</b><span>How profits from forced labor are generated and moved through the financial system, both an enabler and a point of intervention.</span><em class="re-out">Not in the score</em></div>
+      </div>
+      <p class="muted"><small>R and E are combined with a geometric mean, so a country receives a high score only when both phases are elevated. A low value in either phase lowers the composite score. <a href="pages/framework.html">How the index works</a> &middot; <a href="pages/methodology.html">Methodology &amp; limits</a></small></p>
     </div>
   </section>
 
   <!-- DEEPER: the apparatus, demoted below the data -->
-  <section class="block">
+  <section class="block" id="walk-the-phases">
     <div class="wrap">
-      <h2>Walk the phases</h2>
-      <p>The index follows how forced labor operates as a system, from the conditions that expose people to recruitment, to the conditions under which exploitation runs unchecked. The published score combines the first two phases (Recruitment &times; Exploitation). The third, Monetization, is a separate lens and does not enter the scored composite. Each domain lists representative indicators. Where no defensible global data source exists, the condition is carried openly as a gap.</p>
+      <h2>Phases and domains</h2>
+      <p>Expand a phase to view its theoretical basis, an illustrative case and its domains, the risk surfaces within that phase, each with representative indicators. Conditions that lack a defensible global data source are retained and marked as gaps. <a href="pages/framework.html#domains">The framework</a> page provides a separate case for each domain.</p>
 
       <details class="why">
         <summary>Phase 1: Recruitment (8 domains)</summary>
         <div class="why-body">
-          <p>Where people are made vulnerable to recruitment into forced labor: poverty, debt, blocked mobility, exclusion, and shocks.</p>
+          <div class="theory">
+            <h3>Theoretical basis</h3>
+            <p>Forced labor frequently begins at recruitment, when a person with few alternatives accepts an offer of work that proves to be deceptive. The ILO identifies both <em>abuse of vulnerability</em> and <em>deception</em> among its indicators of forced labour, and 86 percent of forced labor is imposed by private actors, including businesses, recruiters and individuals (ILO, Walk Free and IOM, 2022). Thus, the Recruitment domains measure the size of the exposed population and the conditions that narrow its options: the absence of savings, identity documents or the right to move, or a disaster that eliminates a livelihood overnight.</p>
+          </div>
+          <div class="case">
+            <h3>Illustrative case: debt incurred before migration</h3>
+            <p>Many labor migrants borrow to pay recruitment fees before departure. A 2023 national survey in Nepal found that about two-thirds of returned migrant workers had paid recruitment fees or related costs, which took an average of about 3.3 months of earnings abroad to repay. The burden was heaviest for workers recruited through unregistered brokers, at about 4.8 months of earnings. A debt incurred before departure therefore becomes leverage over a worker who cannot afford to leave.</p>
+            <p class="src">Nepal National Statistics Office and ILO, <a href="https://www.ilo.org/publications/cost-labour-migration-nepal-evidence-2023-recruitment-cost-survey-migrant">The cost of labour migration in Nepal: evidence from the 2023 Recruitment Cost Survey</a>.</p>
+          </div>
           <div class="frame" style="grid-template-columns:repeat(2,1fr)">
             <div class="step">
               <div class="stage">Economic Precarity</div>
@@ -139,10 +204,19 @@
         </div>
       </details>
 
-      <details class="why">
+      <details class="why" id="phase-exploitation">
         <summary>Phase 2: Exploitation (3 domains)</summary>
         <div class="why-body">
-          <p>Where, once recruited, exploitation can run unchecked: foreclosed exit, demand-side economic structure, and the state&rsquo;s own production of unfreedom.</p>
+          <div class="theory">
+            <h3>Theoretical basis</h3>
+            <p>Vulnerability alone does not produce forced labor. It also requires an actor who profits from coercing workers and an environment in which the risk of doing so is low. Employers hold workers through debt, isolation, violence and the control of identity documents, practices the ILO recognizes among its indicators of forced labour, and they shield themselves through bribery and informal influence where institutions permit it. Further, states shape this environment directly, through labor inspection and migration rules, and in some cases by imposing forced labor themselves: 3.9 million people were in state-imposed forced labor on any given day in 2021 (ILO, Walk Free and IOM, 2022). Thus, the Exploitation domains measure demand for cheap and coercible labor, whether workers are able to leave, and what the state does or allows.</p>
+          </div>
+          <div class="case">
+            <h3>Illustrative cases: foreclosed exit at sea and state-imposed labor</h3>
+            <p><strong>Foreclosed exit at sea.</strong> In March 2015, an Associated Press investigation found migrant men, most of them from Myanmar, forced to work on fishing boats in Indonesian waters, with their catch entering Thai supply chains. Workers kept at sea for months had no means of leaving. Weeks later, the EU issued Thailand a &ldquo;yellow card&rdquo; trade warning over illegal fishing. The warning was lifted in January 2019 after reforms, although labor groups cautioned that the risks persisted.</p>
+            <p><strong>State-imposed forced labor.</strong> For years, the government of Uzbekistan mobilized citizens to harvest cotton. Following reforms and third-party monitoring, the ILO found the 2021 harvest free of systemic forced labor and child labor, and the Cotton Campaign lifted its global boycott in March 2022. Thus, the condition changed once state policy changed.</p>
+            <p class="src">NPR, <a href="https://www.npr.org/sections/thesalt/2015/03/27/395589154/was-your-seafood-caught-by-slaves-ap-uncovers-unsavory-trade">Was your seafood caught by slaves? AP uncovers unsavory trade</a> (2015); Eco-Business, <a href="https://www.eco-business.com/news/activists-warn-of-gaps-as-eu-lifts-ban-threat-on-thai-fishing-industry">Activists warn of gaps as EU lifts ban threat on Thai fishing industry</a> (2019); ILO, <a href="https://www.ilo.org/resource/news/uzbek-cotton-free-systemic-child-labour-and-forced-labour">Uzbek cotton is free from systemic child labour and forced labour</a> (2022) and <a href="https://www.ilo.org/resource/news/ilo-welcomes-lifting-cotton-campaign-boycott-uzbekistan">ILO welcomes lifting of Cotton Campaign boycott</a> (2022).</p>
+          </div>
           <div class="frame">
             <div class="step">
               <div class="stage">Foreclosed Exit (Structural)</div>
@@ -161,9 +235,18 @@
       </details>
 
       <details class="why">
-        <summary>Phase 3: Monetization (2 domains), a separate lens, not in the score</summary>
+        <summary>Phase 3: Monetization (2 domains, analytical lens, not scored)</summary>
         <div class="why-body">
-          <div class="flag-note"><strong>Not scored.</strong> Monetization is a separate lens that feeds the Intervention page. It is not part of the published Recruitment &times; Exploitation composite, because its financial-integrity signals overlap the governance backbone and risk circularity &mdash; letting an outcome-flavored measure help predict the outcome it reflects.</div>
+          <div class="flag-note"><strong>Not scored.</strong> Monetization informs the Intervention page and is excluded from the composite. Its financial-integrity indicators overlap with the governance indicators, and including them would introduce circularity, as a measure that partly reflects the outcome would contribute to the score.</div>
+          <div class="theory">
+            <h3>Theoretical basis</h3>
+            <p>Forced labor is an economic crime. The US$236 billion it generates each year in the private economy amounts to close to US$10,000 for each person exploited (ILO, 2024). These proceeds must move through banks, cash businesses and front companies before they can be spent or reinvested, and many of those transactions can leave a trace. The Financial Action Task Force (<a href="https://www.fatf-gafi.org/en/publications/Methodsandtrends/Human-trafficking.html">FATF and APG, 2018</a>) has documented how proceeds from trafficking and forced labor are laundered and which financial signals can expose them. Further, the goods themselves form a second channel, targeted by import bans and due diligence laws such as Section 307 of the US Tariff Act and the EU Forced Labour Regulation (2024/3015, applying from December 2027). Therefore, Monetization is read as a <em>disruptor</em>, identifying the points at which the cycle of exploitation can be interrupted.</p>
+          </div>
+          <div class="case">
+            <h3>Illustrative case: financial exclusion of listed employers</h3>
+            <p>Since 1995, Brazil&rsquo;s mobile labor inspection teams have freed tens of thousands of workers from conditions the law defines as &ldquo;analogous to slavery.&rdquo; Since 2004, the government has also published a &ldquo;dirty list&rdquo; (<em>lista suja</em>) of employers found to have used such labor. Although the list carries no legal penalty, and a court suspended it from 2014 to 2016, public banks are barred from lending to listed employers, and many private banks and companies screen them out. Thus, a labor inspection finding can cost an employer access to both credit and buyers.</p>
+            <p class="src">Verit&eacute;, <a href="https://verite.org/news/brazils-dirty-list/">Brazil&rsquo;s Dirty List</a>; Al Jazeera, <a href="https://www.aljazeera.com/amp/economy/2019/7/3/shaming-modern-slave-keepers-a-brazilian-solution">Shaming modern slave keepers: a Brazilian solution</a> (2019).</p>
+          </div>
           <div class="frame" style="grid-template-columns:repeat(2,1fr)">
             <div class="step">
               <div class="stage">Domain A: Financial integrity</div>
@@ -177,14 +260,15 @@
         </div>
       </details>
 
-      <p class="muted"><small>Risk concentrates where governance is weak. We report that openly, because weak governance is itself a core driver. But a pre-registered test confirms a forced-labor-specific signal survives once governance is held constant. <a href="pages/methodology.html">See the validation</a>.</small></p>
+      <p class="muted"><small>Structural risk is concentrated where governance is weak. Because weak governance is itself a core driver, this relationship is reported openly. Governance and development together explain most of the score; it is therefore best read as a profile of structural conditions, not as a separate measure of forced labor. <a href="pages/methodology.html">See how it was tested</a>.</small></p>
     </div>
   </section>
 
   <section class="block">
     <div class="wrap">
       <div class="note">
-        <p style="margin:0">This index measures the structural conditions associated with forced labor, not its prevalence. It is intended to be read alongside on-the-ground knowledge, not in place of it. <a href="pages/methodology.html">Methodology &amp; limits</a> &middot; <a href="pages/intervention.html">Intervention</a></p>
+        <p style="margin:0">The index measures the structural conditions associated with forced labor and does not estimate its prevalence. It is intended to be read alongside field evidence and local expertise.</p>
+        <p class="note-links"><a href="pages/methodology.html">Methodology &amp; limits</a> &middot; <a href="pages/intervention.html">Intervention</a></p>
       </div>
     </div>
   </section>
@@ -195,22 +279,42 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/tour.js"></script>
 <script>
   if (window.FLSRI && FLSRI.loadScores) {
     FLSRI.loadScores().then(function(s){
       if (FLSRI.fillMeta) FLSRI.fillMeta(s);
       var scored = s.countries.filter(function(c){ return c.scored; });
       var fmt = FLSRI.fmt || function(v){ return v; };
-      var nm = function(arr){ return arr.slice(0, 3).map(function(c){ return c.name + " (" + fmt(c.composite) + ")"; }).join(", "); };
+      // stacked rows: name, a thin bar in the country's own map color, the score
+      var RAMP = FLSRI.RAMP || [];
+      var bar = function(v){
+        var i = Math.max(2, Math.min(RAMP.length - 1, Math.floor(v * RAMP.length))); // low scorers stay visible
+        return RAMP[i]; // one solid map color per bar
+      };
+      var esc = function(t){ return String(t).replace(/[&<>"]/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[ch]; }); };
+      var nm = function(arr){ return arr.slice(0, 3).map(function(c){
+        return '<span class="cty"><span class="nm">' + esc(c.name) + '</span><span class="bar"><i style="width:' + Math.round(c.composite * 100) + '%;background:' + bar(c.composite) + '"></i></span><span class="sc">' + fmt(c.composite) + '</span></span>';
+      }).join(""); };
       var top = scored.slice().sort(function(a,b){ return b.composite - a.composite; });
       var bot = scored.slice().sort(function(a,b){ return a.composite - b.composite; });
-      var te = document.getElementById("hf-top"); if (te) te.textContent = nm(top);
-      var be = document.getElementById("hf-bottom"); if (be) be.textContent = nm(bot);
+      var te = document.getElementById("hf-top"); if (te) { te.innerHTML = nm(top); te.classList.add("rows"); }
+      var be = document.getElementById("hf-bottom"); if (be) { be.innerHTML = nm(bot); be.classList.add("rows"); }
       var ce = document.getElementById("home-map-count"); if (ce && s.meta) ce.textContent = s.meta.n_scored + " countries";
     });
+    // a link to a phase (e.g. #phase-exploitation) opens its details
+    var openHash = function(){ var d = location.hash && document.querySelector('details' + location.hash); if (d) { d.open = true; d.scrollIntoView(); } };
+    openHash(); window.addEventListener('hashchange', openHash);
     // the hero map is a preview; clicking it sends people to the full interactive map
-    if (FLSRI.compositeMap) FLSRI.compositeMap("home-map", { onClick: function(){ location.href = "pages/explore.html"; } });
+    if (FLSRI.compositeMap) FLSRI.compositeMap("home-map", { static: true });
   }
+</script>
+<script>
+document.querySelectorAll(".ind-list li[data-def]").forEach(function (li) {
+  function place() { li.classList.remove("tip-right"); var r = li.getBoundingClientRect(); if (r.left + 280 > document.documentElement.clientWidth - 8) li.classList.add("tip-right"); }
+  li.addEventListener("mouseenter", place); li.addEventListener("focus", place);
+});
 </script>
 </body>
 </html>

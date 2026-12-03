@@ -1,0 +1,84 @@
+/* =====================================================================
+   Guided tour (step overlay).
+   Opens only from a button: the corner "Take the tour" button on every
+   page, or the entry on Home. Never opens by itself.
+   ===================================================================== */
+
+/* corner launcher */
+.tour-launch {
+  position: fixed; right: 18px; bottom: 18px; z-index: 8000;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 13px; border-radius: 999px;
+  font: 600 0.84rem/1.1 var(--sans); color: var(--ink);
+  background: color-mix(in srgb, var(--paper), var(--paper-2) 50%);
+  border: 1px solid var(--line-strong);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 2px 8px rgba(26,24,20,.10);
+  cursor: pointer; user-select: none; -webkit-user-select: none;
+  transition: background .12s, border-color .12s, box-shadow .12s, transform .06s;
+}
+.tour-launch svg { width: 15px; height: 15px; flex: none; }
+.tour-launch:hover { background: var(--paper-3); border-color: var(--ui-soft); }
+.tour-launch:active { transform: translateY(1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.5); }
+.tour-launch:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+html.tour-on .tour-launch { display: none; }
+
+/* Home entry sits with the hero buttons and uses the site's own ghost button */
+.hero-cta .tour-home { cursor: pointer; font-family: inherit; }
+
+/* overlay: the page underneath does not scroll while a step is open */
+html.tour-on, html.tour-on body { overflow: hidden; }
+.tour-dim { position: fixed; inset: 0; z-index: 9000; pointer-events: none; }
+.tour-dim.no-target { background: rgba(26,24,20,.52); }
+/* clear panels around the lit spot: they take the clicks so only the spot is live */
+.tour-block { position: fixed; pointer-events: auto; background: transparent; }
+.tour-hole {
+  position: fixed; border-radius: 6px;
+  box-shadow: 0 0 0 9999px rgba(26,24,20,.52);
+  outline: 2px solid var(--paper); outline-offset: 3px;
+  transition: left .22s ease, top .22s ease, width .22s ease, height .22s ease;
+}
+.tour-card {
+  position: fixed; z-index: 9001; width: 340px; max-width: calc(100vw - 24px);
+  background: var(--paper); color: var(--ink);
+  border: 1px solid var(--line-strong); border-radius: 6px;
+  padding: 16px 18px 14px;
+  box-shadow: 0 12px 32px rgba(26,24,20,.22);
+  font-family: var(--sans);
+}
+.tour-card:focus { outline: none; }
+.tour-k { font: 600 11px/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 6px; }
+.tour-card p.tour-where { font-size: .8rem; line-height: 1.4; color: var(--ink-faint); margin: 0 0 8px; padding: 0 0 8px; border-bottom: 1px solid var(--line); }
+.tour-card p.tour-where[hidden] { display: none; }
+.tour-card h2 {
+  font-family: var(--serif); font-size: 1.08rem; font-weight: 600; line-height: 1.25;
+  text-transform: none; letter-spacing: 0; color: var(--ink);
+  margin: 0 0 6px; padding: 0; border: 0;
+}
+.tour-card p { font-size: .88rem; line-height: 1.45; margin: 0 0 12px; color: var(--ink-soft); }
+.tour-row { display: flex; align-items: center; gap: 8px; }
+/* the eyebrow already says Step N of 15, so the dots are dropped; the span keeps the buttons right-aligned */
+.tour-dots { margin-right: auto; }
+.tour-dots i { display: none !important; }
+.tour-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); }
+.tour-dots i.done { background: var(--ink-faint); }
+.tour-dots i.on { background: var(--ink); }
+.tour-skip {
+  font: 500 .84rem/1 var(--sans); color: var(--ink-faint); white-space: nowrap;
+  background: none; border: 0; border-radius: var(--h-radius, 4px); padding: 8px 6px;
+  cursor: pointer; user-select: none; -webkit-user-select: none;
+}
+.tour-skip:hover { color: var(--ink); background: var(--paper-2); }
+.tour-skip:active { background: var(--paper-3); }
+.tour-skip:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+.tour-card .btn { cursor: pointer; font-family: var(--sans); }
+.tour-card .btn[hidden] { display: none; }
+
+/* narrow screens: the card docks to the bottom, full width */
+@media (max-width: 640px) {
+  .tour-card { left: 12px !important; right: 12px; top: auto !important; bottom: 12px; width: auto; }
+  /* no target on screen: the card sits in the middle instead of docking */
+  .tour-card.centered { top: 50% !important; bottom: auto; transform: translateY(-50%); }
+  .tour-launch { right: 12px; bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .tour-hole { transition: none; } }
+.tour-launch[hidden] { display: none; }
